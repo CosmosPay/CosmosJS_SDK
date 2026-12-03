@@ -84,6 +84,7 @@ console.log(`Paid via ${wallet} from ${account}: ${txHash}`);
 - [Web client (browser wallets)](#web-client-browser-wallets)
 - [Wallets: Stellar, EVM and Solana](#wallets-stellar-evm-and-solana)
 - [Payment intents](#payment-intents)
+- [Checkout sessions](#checkout-sessions)
 - [Typed assets, wallets & addresses](#typed-assets-wallets--addresses)
 - [Swaps](#swaps)
 - [USDT0 (Stellar to EVM networks)](#usdt0-stellar-to-evm-networks)
@@ -435,6 +436,42 @@ const outcome = await intent.validate('<txHash>');
 
 Each `PaymentIntent` exposes typed helpers: `isTx`, `isPay`, `isSucceeded`, `isPending`, `assetLabel`,
 and the action methods `fetch()`, `edit()`, `validate()`, `cancel()`, `delete()`.
+
+## Checkout sessions
+
+A checkout session is one purchase paid to your wallet, offered to the buyer in every way you
+can be paid, and reported with one webhook however they paid: `CHECKOUT_SESSION_COMPLETED`, or
+`CHECKOUT_SESSION_EXPIRED`. Today its method is `crypto` (its payment intent: any wallet on the
+session's network, or any token from another network); new methods appear in `methods` with no
+change on your side.
+
+```ts
+const session = await client.checkoutSessions.create({
+  destination: 'G...SELLER',            // your wallet
+  amount: '25.50',
+  assetCode: 'USDC',
+  assetIssuer: usdc.issuer,
+  reference: order.id,                  // echoed in the session and its webhooks
+  successUrl: 'https://shop.example.com/orders/1234/paid',
+  idempotencyKey: order.id,             // a retry answers the same session
+});
+
+// Send the buyer to the hosted page...
+redirect(session.url);
+// ...or build your own: each method carries its page, and `crypto` its payment intent
+const intent = await client.paymentIntents.fetch(session.paymentIntentId!);
+render(intent.uri, intent.qr);
+
+client.webhooks.on('CHECKOUT_SESSION_COMPLETED', (event) => {
+  // event.data is the session: check event.data.reference, amount and destination
+});
+
+await session.fetch();   // completed first if its payment landed
+await session.expire();  // order cancelled: its payment intent is cancelled first
+```
+
+The session never outlives its payment intent (`expiresAt`), and a payment that lands after
+it expired still completes it: the money reached you.
 
 ## Typed assets, wallets & addresses
 

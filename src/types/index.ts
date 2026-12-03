@@ -83,6 +83,9 @@ export const WebhookEventType = {
   ProtectedPaymentDeadlinePassed: 'PROTECTED_PAYMENT_DEADLINE_PASSED',
   ProtectedPaymentExpired: 'PROTECTED_PAYMENT_EXPIRED',
   ProtectedPaymentCancelled: 'PROTECTED_PAYMENT_CANCELLED',
+  // Checkout sessions (client.checkoutSessions): one webhook however the buyer paid.
+  CheckoutSessionCompleted: 'CHECKOUT_SESSION_COMPLETED',
+  CheckoutSessionExpired: 'CHECKOUT_SESSION_EXPIRED',
 } as const;
 export type WebhookEventType =
   (typeof WebhookEventType)[keyof typeof WebhookEventType];
@@ -410,6 +413,10 @@ export interface WebhookEventDataMap {
   PROTECTED_PAYMENT_DEADLINE_PASSED: Record<string, unknown>;
   PROTECTED_PAYMENT_EXPIRED: Record<string, unknown>;
   PROTECTED_PAYMENT_CANCELLED: Record<string, unknown>;
+  /** A checkout session paid, however the buyer paid it (client.checkoutSessions). */
+  CHECKOUT_SESSION_COMPLETED: CheckoutSessionData;
+  /** A checkout session past its deadline, or expired by you. A late payment still completes it. */
+  CHECKOUT_SESSION_EXPIRED: CheckoutSessionData;
 }
 
 /** One webhook event of a known type, with `data` typed for it. */
@@ -2857,4 +2864,92 @@ export interface Usdt0RoutesData {
   eid: number;
   /** The destination networks, Ethereum first and then by name. */
   routes: Usdt0RouteData[];
+}
+
+// ── Checkout sessions ─────────────────────────────────────────────────────────
+
+/**
+ * A checkout session's status: `open` until paid or past `expiresAt`, then
+ * `completed` or `expired`. A payment that still lands on an `expired`
+ * session completes it.
+ */
+export const CheckoutSessionStatus = {
+  Open: 'open',
+  Completed: 'completed',
+  Expired: 'expired',
+} as const;
+export type CheckoutSessionStatus =
+  (typeof CheckoutSessionStatus)[keyof typeof CheckoutSessionStatus];
+
+/** One way a checkout session can be paid, and the page the buyer pays it on. */
+export interface CheckoutMethodData {
+  /** `crypto`: any wallet on the session's network, or any token on another network. More methods come later. */
+  method: string;
+  url: string;
+  /** `crypto`: the session's payment intent (`client.paymentIntents.fetch(id)` for its link and QR). */
+  paymentIntentId: string | null;
+}
+
+/** Raw checkout session as the API returns it. */
+export interface CheckoutSessionData {
+  id: string;
+  status: CheckoutSessionStatus;
+  amount: string;
+  asset: string | null;
+  assetIssuer: string | null;
+  /** The network your wallet receives on (`stellar`, `solana`, `monad`, ...). */
+  chain: string;
+  destination: string;
+  description: string | null;
+  reference: string | null;
+  /** Where to send the buyer: the page of the first method. */
+  url: string | null;
+  methods: CheckoutMethodData[];
+  successUrl: string | null;
+  cancelUrl: string | null;
+  completedMethod: string | null;
+  completedAt: string | null;
+  expiresAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Raw paginated list of checkout sessions, newest first. */
+export interface CheckoutSessionListData {
+  data: CheckoutSessionData[];
+  total: number;
+  take: number;
+  skip: number;
+}
+
+/** Options for `client.checkoutSessions.create`. */
+export interface CreateCheckoutSessionOptions {
+  /** Network your wallet receives on. Omit for Stellar. */
+  chain?: string;
+  /** Your wallet on that network. */
+  destination: string;
+  /** What you receive, in the asset's own units. */
+  amount: string;
+  /** Asset code (`USDC`); omit for the network's coin. */
+  assetCode?: string;
+  /** Stellar issuer, Solana mint or EVM token contract; omit for the network's coin. */
+  assetIssuer?: string;
+  /** A line the buyer reads (one line, at most 100 characters). */
+  description?: string;
+  /** Your own id for the purchase (an order id), echoed in the session and its webhooks. */
+  reference?: string;
+  /** https page the buyer is sent to once paid. */
+  successUrl?: string;
+  /** https page a buyer who gives up is sent to. */
+  cancelUrl?: string;
+  /** How long it can be paid, 5 to 1440 minutes; never past its payment intent, the default. */
+  expiresInMinutes?: number;
+  /** Sent as `Idempotency-Key`: the same key and terms answer the same session. */
+  idempotencyKey?: string;
+}
+
+/** Options for `client.checkoutSessions.list`. */
+export interface ListCheckoutSessionsOptions {
+  take?: number;
+  skip?: number;
 }
