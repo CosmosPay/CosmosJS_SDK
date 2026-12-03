@@ -2,6 +2,11 @@
 
 All notable changes to @cosmosapp/pay_sdk are documented here.
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by [git-cliff](https://git-cliff.org).
+## [2.6.0] - 2026-12-03
+
+### Features
+- CheckoutSessions manager (#42) (d70ae92)
+
 ## [2.5.0] - 2026-11-25
 
 ### Features
