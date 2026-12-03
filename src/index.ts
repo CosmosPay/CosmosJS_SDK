@@ -36,6 +36,8 @@ export type {
   WebhookListenerEvents,
 } from '@/managers/WebhookManager';
 export { ProductManager } from '@/managers/ProductManager';
+export { CheckoutSessionManager } from '@/managers/CheckoutSessionManager';
+export type { CheckoutSessionPage } from '@/managers/CheckoutSessionManager';
 export { SwapManager } from '@/managers/SwapManager';
 export type {
   SwapPage,
@@ -77,6 +79,7 @@ export { PaymentIntent } from '@/structures/PaymentIntent';
 export { WebhookEndpoint } from '@/structures/WebhookEndpoint';
 export { WebhookDelivery } from '@/structures/WebhookDelivery';
 export { Product } from '@/structures/Product';
+export { CheckoutSession } from '@/structures/CheckoutSession';
 export { Swap } from '@/structures/Swap';
 export { ChainSwap } from '@/structures/ChainSwap';
 export { CrossChainSwap } from '@/structures/CrossChainSwap';
@@ -148,5 +151,6 @@ export {
   CrossChainSwapStatus,
   Usdt0TransferStatus,
   PrivatePaymentStatus,
+  CheckoutSessionStatus,
 } from '@/types/index';
 export type * from '@/types/index';

@@ -27,6 +27,7 @@ COSMOS_PAY_API_KEY=dv_xxx node examples/quickstart.mjs
 | [`basic.mjs`](./basic.mjs) | Create a `pay` intent, list, validate |
 | [`payment-intents.mjs`](./payment-intents.mjs) | Full lifecycle: `createTx`/`createPay`, fetch, list, edit, cancel, delete, validate, structure helpers |
 | [`assets-wallets-addresses.mjs`](./assets-wallets-addresses.mjs) | Typed catalogs: `Assets`, `TestnetAssets`, `defineAsset`, `Wallets`, the address book, validators |
+| [`checkout-sessions.mjs`](./checkout-sessions.mjs) | One purchase, every way to pay it: create (idempotent per order), the methods to build your own page, the `CHECKOUT_SESSION_COMPLETED` listener, expire |
 | [`products.mjs`](./products.mjs) | Products / prices CRUD + (de)activate |
 | [`customers.mjs`](./customers.mjs) | Customers CRUD + payment stats |
 | [`analytics-health.mjs`](./analytics-health.mjs) | `summary`, `balances`, `apiLogs`, `webhookLogs`, health probes |

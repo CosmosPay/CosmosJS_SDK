@@ -16,6 +16,7 @@ import { PublicKeyManager } from '@/managers/PublicKeyManager';
 import { PaymentIntentManager } from '@/managers/PaymentIntentManager';
 import { PrivatePaymentManager } from '@/managers/PrivatePaymentManager';
 import { ProductManager } from '@/managers/ProductManager';
+import { CheckoutSessionManager } from '@/managers/CheckoutSessionManager';
 import { SwapManager } from '@/managers/SwapManager';
 import { Usdt0Manager } from '@/managers/Usdt0Manager';
 import { WebhookManager } from '@/managers/WebhookManager';
@@ -144,6 +145,8 @@ export class Client extends EventEmitter {
   public readonly webhooks: WebhookManager;
   /** Products / prices. */
   public readonly products: ProductManager;
+  /** Checkout sessions: one purchase, every way to pay it, one webhook. */
+  public readonly checkoutSessions: CheckoutSessionManager;
   /** Same-chain swaps: the Stellar DEX, Jupiter on Solana, Kuru Flow on Monad. */
   public readonly swaps: SwapManager;
   /** Swaps between Stellar, Solana and Monad, settled by NEAR Intents. */
@@ -217,6 +220,7 @@ export class Client extends EventEmitter {
     this.paymentIntents = new PaymentIntentManager(this);
     this.webhooks = new WebhookManager(this);
     this.products = new ProductManager(this);
+    this.checkoutSessions = new CheckoutSessionManager(this);
     this.swaps = new SwapManager(this);
     this.crossChainSwaps = new CrossChainSwapManager(this);
     this.usdt0 = new Usdt0Manager(this);
