@@ -41,7 +41,7 @@ export interface LiquiditySubmitOutcome {
 }
 
 /**
- * Liquidity pools — `client.liquidity`.
+ * Liquidity pools, `client.liquidity`.
  *
  * Two surfaces in one manager, because they are two halves of the same job:
  * *browsing* pools and positions (read-only, straight off Horizon), and

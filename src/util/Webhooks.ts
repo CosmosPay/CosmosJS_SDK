@@ -9,7 +9,7 @@ export interface VerifyWebhookOptions {
    * replay attacks. Defaults to 300 (5 minutes). Pass 0 to disable the check.
    */
   toleranceSeconds?: number;
-  /** Override "now" (unix seconds) — useful for testing. */
+  /** Override "now" (unix seconds), useful for testing. */
   now?: number;
 }
 

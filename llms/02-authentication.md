@@ -13,7 +13,7 @@ The API key is sent as `Authorization: Bearer <apiKey>`.
 
 ## Network selection (important)
 
-The **network is determined by the key type** — you do NOT configure it:
+The **network is determined by the key type**. You do NOT configure it:
 
 | Key prefix | Network |
 | ---------- | ------- |
@@ -35,7 +35,7 @@ an `apiKey` for trusted prototypes, but never ship a production key to the brows
 // Change the gateway for every client created afterward (once, at startup):
 Client.shared.baseURL = 'https://gateway.your-domain.com';
 
-// Or per-client (rarely needed) — e.g. local dev bypassing the gateway:
+// Or per-client (rarely needed), e.g. local dev bypassing the gateway:
 const client = new Client({
   apiKey: '...',
   baseURL: 'http://localhost:3000',
@@ -44,5 +44,5 @@ const client = new Client({
 });
 ```
 
-`baseURL`, `version`, `gatewaySecret`, `consumerUsername` are all optional — a
+`baseURL`, `version`, `gatewaySecret`, `consumerUsername` are all optional: a
 normal integration never sets them.

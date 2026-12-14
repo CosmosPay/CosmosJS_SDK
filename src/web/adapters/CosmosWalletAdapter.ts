@@ -1,5 +1,5 @@
 /**
- * Cosmos Pay Wallet — https://github.com/CosmosPay/CosmosPay-Wallet
+ * Cosmos Pay Wallet: https://github.com/CosmosPay/CosmosPay-Wallet
  *
  * Cosmos Pay's own non-custodial Stellar wallet. It reaches the page two ways and
  * this adapter serves both: the browser extension injects `window.cosmosWallet`,
@@ -41,7 +41,7 @@ export class CosmosWalletAdapter implements WalletAdapter {
 
   /**
    * Available when a provider is already here, or when a hosted wallet is
-   * configured — the hosted build needs no install, so it is always usable.
+   * configured, the hosted build needs no install, so it is always usable.
    *
    * Deliberately does NOT wait for the hosted script: this answer gates a modal,
    * and a wallet that takes a network round trip to say "yes" reads as broken. The
@@ -72,7 +72,7 @@ export class CosmosWalletAdapter implements WalletAdapter {
     try {
       const provider = await this.provider();
       // The passphrase is passed, and the wallet is expected to REFUSE a mismatch
-      // rather than sign against it — it parses with its own network config, so a
+      // rather than sign against it, it parses with its own network config, so a
       // caller-supplied passphrase can never redirect a signature to another
       // network. Passing it is how the caller learns about a mismatch at all.
       const result = await provider.signTransaction(xdr, {

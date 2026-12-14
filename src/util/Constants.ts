@@ -2,7 +2,7 @@
 export const version = '2.6.0';
 
 /**
- * Default base URL of the Cosmos Pay gateway. Maintained by Cosmos Pay — users
+ * Default base URL of the Cosmos Pay gateway. Maintained by Cosmos Pay: users
  * never need to set this; it's part of the {@link shared} configuration. Override
  * only when self-hosting or pointing at a staging gateway.
  *

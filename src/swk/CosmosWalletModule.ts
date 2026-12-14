@@ -3,7 +3,7 @@
  *
  * The kit is how most Stellar dapps ask for a signature: they register a list of
  * modules and it renders one button per wallet. A wallet that is not a module is a
- * wallet those dapps cannot see, however good its provider is — which is the whole
+ * wallet those dapps cannot see, however good its provider is, which is the whole
  * reason this file exists. Registering it:
  *
  * ```ts
@@ -14,7 +14,7 @@
  *   network: WalletNetwork.PUBLIC,
  *   selectedWalletId: COSMOS_WALLET_ID,
  *   modules: [
- *     // `moduleType` is the kit's own enum — passing it here keeps the module
+ *     // `moduleType` is the kit's own enum: passing it here keeps the module
  *     // exactly assignable to `ModuleInterface` with no cast anywhere.
  *     new CosmosWalletModule({ moduleType: ModuleType.HOT_WALLET }),
  *   ],
@@ -102,7 +102,7 @@ export class CosmosWalletModule<TModuleType extends string = string>
   /**
    * The kit allows 1000ms for this and shows the wallet as unavailable otherwise,
    * so it answers from what is already in the page: an injected provider, or a
-   * configured hosted wallet — which needs no install and is therefore always
+   * configured hosted wallet, which needs no install and is therefore always
    * usable. The hosted script itself is fetched on the first real call.
    */
   public async isAvailable(): Promise<boolean> {

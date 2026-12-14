@@ -3,7 +3,7 @@
  *
  * So integrators don't have to sprinkle raw `G...` strings everywhere (and risk
  * typos), they can name the accounts they care about once and reference them by
- * name. A plain address string always keeps working — `resolveAddress` only
+ * name. A plain address string always keeps working: `resolveAddress` only
  * substitutes registered names and otherwise passes the value straight through.
  */
 
@@ -42,8 +42,8 @@ export function assertAddress(value: unknown, label = 'address'): string {
 }
 
 /**
- * A registry of named Stellar addresses. Register the accounts you use a lot —
- * your merchant payout account, a treasury, frequent counterparties — and refer
+ * A registry of named Stellar addresses. Register the accounts you use a lot
+ * (your merchant payout account, a treasury, frequent counterparties) and refer
  * to them by name anywhere an address is accepted.
  *
  * @example

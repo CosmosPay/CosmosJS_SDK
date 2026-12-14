@@ -1,4 +1,4 @@
-// Web client tests — fully offline. A fake Stellar SDK, mock wallet adapters
+// Web client tests, fully offline. A fake Stellar SDK, mock wallet adapters
 // and an injected `fetch` stand in for the browser environment, so no wallet
 // extension, Horizon node or network is touched.
 

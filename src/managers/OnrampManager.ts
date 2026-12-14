@@ -22,15 +22,15 @@ export interface PayinPage {
 }
 
 /**
- * Fiat → stablecoin — `client.onramp`.
+ * Fiat → stablecoin, `client.onramp`.
  *
  * Three steps, in this order and no other: **quote** (a price, valid for about
  * five minutes), **payin** (created FROM that quote, and what returns the funding
  * instructions the payer acts on), then the money arrives off-band and the payin
  * status moves on its own.
  *
- * There is no structure class here on purpose. A payin has no action of its own —
- * it is a mirror of the provider's record, read and re-read — so an object with a
+ * There is no structure class here on purpose. A payin has no action of its own:
+ * it is a mirror of the provider's record, read and re-read, so an object with a
  * client back-reference would carry a `fetch()` and nothing else.
  *
  * @example
@@ -56,7 +56,7 @@ export class OnrampManager {
     return this.client.rest;
   }
 
-  /** Price a payin. The quote expires — check `expires_at` before using it. */
+  /** Price a payin. The quote expires, check `expires_at` before using it. */
   public quote(options: CreatePayinQuoteOptions): Promise<PayinQuoteData> {
     return this.rest.post<PayinQuoteData>(`${this.route}/quotes`, { body: options });
   }
@@ -76,7 +76,7 @@ export class OnrampManager {
 
   /**
    * One payin. Served from the local mirror, refreshed from the provider when it
-   * is stale — so this is the right call to poll, not the provider's own API.
+   * is stale, so this is the right call to poll, not the provider's own API.
    */
   public payin(id: string): Promise<PayinData> {
     return this.rest.get<PayinData>(`${this.route}/payins/${id}`);
@@ -87,7 +87,7 @@ export class OnrampManager {
    * the stablecoin the ramp pays out in.
    *
    * The envelope comes from the gateway, so a wallet signing it must decode and
-   * bound it first — the issuer it names is the one the payout will use, and it is
+   * bound it first: the issuer it names is the one the payout will use, and it is
    * not known to the caller in advance.
    */
   public createTrustline(options: CreateTrustlineOptions): Promise<TrustlineData> {

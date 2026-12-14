@@ -9,7 +9,7 @@ import type {
 } from '@/types/index';
 
 /**
- * Plugins this deployment serves — `client.plugins`. A plugin runs only for a
+ * Plugins this deployment serves, `client.plugins`. A plugin runs only for a
  * consumer that installed it, and installing is consenting to exactly the
  * capabilities it declares: pass them back as `grantCapabilities`.
  *

@@ -14,8 +14,8 @@ import type { LiquiditySubmitOutcome } from '@/managers/LiquidityManager';
  * The server builds the envelope and the wallet signs it, so an operation is a
  * two-step object: it arrives `PENDING` carrying an unsigned `xdr`, and reaches
  * `SUBMITTED`/`SUCCEEDED` only once the signed envelope comes back through
- * `submit()`. Both steps are available on the instance —
- * `await operation.submit({ signedXdr })` — so a caller never has to keep the id
+ * `submit()`. Both steps are available on the instance,
+ * `await operation.submit({ signedXdr })`, so a caller never has to keep the id
  * and the manager in scope alongside it.
  */
 export class LiquidityOperation extends Base<LiquidityOperationData> {
@@ -46,7 +46,7 @@ export class LiquidityOperation extends Base<LiquidityOperationData> {
   public feeAmountB!: string;
   public feeWallet!: string | null;
   public commissionMemo!: string | null;
-  /** Unsigned transaction envelope (base64 XDR) — what the wallet signs. */
+  /** Unsigned transaction envelope (base64 XDR), what the wallet signs. */
   public xdr!: string;
   /** SEP-7 `web+stellar:tx` deep link for the same envelope. */
   public uri!: string;

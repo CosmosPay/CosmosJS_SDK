@@ -29,7 +29,7 @@ export interface RESTOptions {
   apiKey?: string;
   /**
    * Shared gateway secret (`X-Gateway-Secret`). Only needed when calling the
-   * service directly (bypassing APISIX) — typically local development.
+   * service directly (bypassing APISIX), typically local development.
    */
   gatewaySecret?: string;
   /**
@@ -44,7 +44,7 @@ export interface RESTOptions {
   version?: string;
   /** Per-request timeout in milliseconds (default 30000). */
   timeout?: number;
-  /** Retries for transient failures — network errors, 429 and 5xx (default 2). */
+  /** Retries for transient failures, network errors, 429 and 5xx (default 2). */
   retries?: number;
   /** Extra headers merged into every request. */
   headers?: Record<string, string>;
@@ -69,7 +69,7 @@ const RETRYABLE_STATUS = new Set([408, 429, 500, 502, 503, 504]);
 /**
  * The HTTP layer. Owns the base URL, authentication and retry/timeout policy,
  * and exposes thin verb helpers (`get`/`post`/`patch`/`delete`). Managers call
- * these — they never touch `fetch` directly.
+ * these: they never touch `fetch` directly.
  */
 export class REST extends EventEmitter {
   public baseURL: string;

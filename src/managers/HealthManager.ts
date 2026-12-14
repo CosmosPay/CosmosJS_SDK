@@ -3,7 +3,7 @@ import type { REST } from '@/rest/REST';
 import type { HealthCheckData } from '@/types/index';
 
 /**
- * Service health probes — `client.health`. These routes are public (they don't
+ * Service health probes, `client.health`. These routes are public (they don't
  * require an authenticated consumer).
  */
 export class HealthManager {
@@ -17,7 +17,7 @@ export class HealthManager {
     return this.client.rest;
   }
 
-  /** Liveness probe — resolves when the service is up. */
+  /** Liveness probe, resolves when the service is up. */
   public async liveness(): Promise<boolean> {
     await this.rest.get<unknown>('/health/liveness');
     return true;

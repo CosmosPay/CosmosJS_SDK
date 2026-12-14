@@ -12,7 +12,7 @@ try {
     // server responded with an error status
     console.error(err.status, err.code, err.body); // e.g. 404
   } else if (err instanceof CosmosPayRequestError) {
-    // no usable response — network / TLS / timeout / offline
+    // no usable response: network / TLS / timeout / offline
     console.error('Network/timeout:', err.cause);
   } else {
     throw err;
@@ -20,8 +20,8 @@ try {
 }
 ```
 
-- `CosmosPayAPIError` — the API replied with 4xx/5xx. Fields: `status`, `code`, `body`.
-- `CosmosPayRequestError` — the request never completed. Field: `cause`.
+- `CosmosPayAPIError`: the API replied with 4xx/5xx. Fields: `status`, `code`, `body`.
+- `CosmosPayRequestError`: the request never completed. Field: `cause`.
 - Web client adds: `CosmosPayWebError`, `WalletNotFoundError`, `WalletError`
   (user rejected / locked), `StellarSdkRequiredError`, `IntentError`. The API
   error classes are re-exported from `/web` too, so `catch` works across entries.
@@ -30,7 +30,7 @@ try {
 ### Retries
 
 Transient failures (network errors, `408`, `429`, `5xx`) are retried
-automatically — default **2** retries, honoring `Retry-After`. Tune via
+automatically (**2** retries by default), honoring `Retry-After`. Tune via
 `new Client({ retries, timeout })`.
 
 ## Observability

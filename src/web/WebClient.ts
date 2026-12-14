@@ -6,7 +6,7 @@
  * Stellar wallet the user has (Freighter, xBull, Rabet, LOBSTR, Albedo, …),
  * adapts the Cosmos Pay response into a concrete transaction the wallet can
  * understand (these wallets don't consume SEP-7 URIs directly), asks for a
- * signature, and optionally broadcasts it — all without you ever naming a
+ * signature, and optionally broadcasts it, all without you ever naming a
  * provider.
  *
  * @example
@@ -60,7 +60,7 @@ import type {
 export interface WebClientOptions extends InjectedWallets {
   /**
    * Replace the entire wallet adapter set. By default the common wallets are
-   * auto-registered; you rarely need this — use {@link WebClient.registerWallet}
+   * auto-registered; you rarely need this: use {@link WebClient.registerWallet}
    * to add one instead.
    */
   wallets?: WalletAdapter[];
@@ -162,7 +162,7 @@ export class WebClient {
 
   /**
    * Auto-detect a wallet and connect, returning the account + network. You can
-   * skip this and call {@link pay} directly — it connects on demand.
+   * skip this and call {@link pay} directly: it connects on demand.
    */
   public async connect(
     options: { wallet?: WalletId; network?: StellarNetwork } = {},

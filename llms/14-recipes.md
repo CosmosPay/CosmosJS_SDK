@@ -59,7 +59,7 @@ const intent = await client.paymentIntents.createPay({
 ```ts
 const processed = new Set<string>(); // use your DB in production
 client.webhooks.on('event', (event) => {
-  if (processed.has(event.id)) return; // event.id is stable — dedupe on it
+  if (processed.has(event.id)) return; // event.id is stable: dedupe on it
   processed.add(event.id);
   handle(event);
 });

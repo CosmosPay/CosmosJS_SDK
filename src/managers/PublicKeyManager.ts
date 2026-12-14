@@ -3,7 +3,7 @@ import type { REST } from '@/rest/REST';
 import type { PublicKeyData } from '@/types/index';
 
 /**
- * The shared public API key — `client.publicKey`. It is what an open-source
+ * The shared public API key, `client.publicKey`. It is what an open-source
  * wallet embeds to reach the few routes anonymous callers may use; the route
  * that serves it takes no key at all. Mostly useful to tooling that ships such
  * a wallet; a server with its own key has no need for it.

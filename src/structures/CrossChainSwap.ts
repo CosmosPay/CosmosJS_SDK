@@ -3,7 +3,7 @@ import {
   CrossChainSwapStatus,
   type CrossChainSwapData,
   type CrossChainTransactionData,
-  type SwapChain,
+  type CrossChainNetwork,
 } from '@/types/index';
 import { Base } from '@/structures/Base';
 
@@ -15,23 +15,23 @@ const FINAL: readonly CrossChainSwapStatus[] = [
 ];
 
 /**
- * A swap between two chains, settled by NEAR Intents — `client.crossChainSwaps`.
+ * A swap between two networks, settled through a deposit address made for the swap, `client.crossChainSwaps`.
  *
  * Pay exactly {@link amountIn} of the origin asset to {@link depositAddress}
- * (with {@link depositMemo} on Stellar, as a MEMO_TEXT) — {@link depositUri} is
- * that payment as a wallet link. NEAR Intents pays {@link recipient} on the
+ * (with {@link depositMemo} on Stellar, as a MEMO_TEXT); {@link depositUri} is
+ * that payment as a wallet link. The swap pays {@link recipient} on the
  * destination chain, or refunds {@link refundTo}. The server follows it; poll
  * with `await swap.fetch()` or subscribe to the `CROSS_CHAIN_SWAP_*` webhooks.
  */
 export class CrossChainSwap extends Base<CrossChainSwapData> {
   public status!: CrossChainSwapStatus;
-  /** NEAR Intents' own status word. */
+  /** The route's own status word. */
   public providerStatus!: string;
   public network!: string;
-  public originChain!: SwapChain;
+  public originChain!: CrossChainNetwork;
   public originAsset!: string;
   public originContract!: string | null;
-  public destinationChain!: SwapChain;
+  public destinationChain!: CrossChainNetwork;
   public destinationAsset!: string;
   public destinationContract!: string | null;
   public amountIn!: string;
@@ -54,7 +54,7 @@ export class CrossChainSwap extends Base<CrossChainSwapData> {
   public destinationTxHashes!: CrossChainTransactionData[] | null;
   public timeEstimateSeconds!: number;
   public correlationId!: string;
-  /** Keep it: NEAR Intents' signature over the quote settles a dispute. */
+  /** Keep it: the route's signature over the quote settles a dispute. */
   public quoteSignature!: string;
   public idempotencyKey!: string | null;
   public expiresAt!: Date;
@@ -119,7 +119,7 @@ export class CrossChainSwap extends Base<CrossChainSwapData> {
   }
 
   /**
-   * Report the transaction that paid the deposit address so NEAR Intents starts
+   * Report the transaction that paid the deposit address so the swap starts
    * without waiting for its indexer. Updates this instance in place.
    */
   public async reportDeposit(txHash: string): Promise<this> {

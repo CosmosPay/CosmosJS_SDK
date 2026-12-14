@@ -1,9 +1,9 @@
 /**
- * Albedo — https://albedo.link
+ * Albedo: https://albedo.link
  *
  * Albedo has no browser extension; it works through a popup served from
  * albedo.link, driven by the `@albedo-link/intent` library. It's therefore only
- * "available" when that library is present — either as the UMD global
+ * "available" when that library is present, either as the UMD global
  * `window.albedo` or injected explicitly via the constructor.
  */
 

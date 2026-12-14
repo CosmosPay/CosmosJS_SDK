@@ -17,13 +17,13 @@ const FINAL: readonly Usdt0TransferStatus[] = [
 ];
 
 /**
- * A USDT0 transfer from Stellar to an EVM network through LayerZero, from
+ * A USDT0 transfer from Stellar to an EVM network through the USDT0 bridge, from
  * `client.usdt0`.
  *
  * Non-custodial like a {@link Swap}: the API builds one Soroban transaction
  * ({@link xdr}, or the SEP-7 {@link uri}), the account that holds the USDT0
  * ({@link source}) signs it, and `await transfer.submit({ signedXdr })` relays it.
- * LayerZero then delivers it (about 27 minutes on every route); follow it with
+ * The bridge then delivers it (about 27 minutes on every route); follow it with
  * `await transfer.fetch()` until {@link isFinal}.
  */
 export class Usdt0Transfer extends Base<Usdt0TransferData> {
@@ -33,7 +33,7 @@ export class Usdt0Transfer extends Base<Usdt0TransferData> {
   /** The Stellar account that holds the USDT0, signs and pays the fees in XLM. */
   public source!: string;
   public to!: Usdt0Destination;
-  /** The destination network's LayerZero endpoint id. */
+  /** The destination network's bridge endpoint id. */
   public eid!: number;
   public receives!: Usdt0Receives;
   /** The EVM address credited. */
@@ -42,9 +42,9 @@ export class Usdt0Transfer extends Base<Usdt0TransferData> {
   public amountSent!: string;
   public amountReceived!: string;
   public dust!: string;
-  /** LayerZero's quoted messaging fee, in XLM. */
+  /** The bridge's quoted messaging fee, in XLM. */
   public nativeFee!: string;
-  /** What the transaction offers LayerZero, in XLM; the unused part is refunded. */
+  /** What the transaction offers the bridge, in XLM; the unused part is refunded. */
   public nativeFeeLimit!: string;
   /** The Stellar network fee, in XLM. */
   public networkFee!: string;
@@ -58,10 +58,10 @@ export class Usdt0Transfer extends Base<Usdt0TransferData> {
   /** QR of {@link uri}; usually null (a Soroban transaction is too large for one), and absent from list rows. */
   public qr!: string | null;
   public txHash!: string | null;
-  /** LayerZero's message id, once the transaction landed. */
+  /** The bridge's message id, once the transaction landed. */
   public guid!: string | null;
   public destinationTxHash!: string | null;
-  /** LayerZero Scan's own status word, verbatim. */
+  /** The bridge explorer's own status word, verbatim. */
   public scanStatus!: string | null;
   public scanUrl!: string | null;
   public failureReason!: string | null;
@@ -137,7 +137,7 @@ export class Usdt0Transfer extends Base<Usdt0TransferData> {
     return FINAL.includes(this.status);
   }
 
-  /** Re-read it (the API refreshes it from the ledger and LayerZero Scan), updating this instance in place. */
+  /** Re-read it (the API refreshes it from the ledger and the bridge's explorer), updating this instance in place. */
   public async fetch(): Promise<this> {
     const fresh = await this.client.usdt0.fetch(this.id, this.recordToken());
     return this._patch(fresh.toJSON());

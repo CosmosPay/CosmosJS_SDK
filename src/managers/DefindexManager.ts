@@ -6,11 +6,11 @@ import type {
 } from '@/types/index';
 
 /**
- * DeFindex vaults on Stellar — `client.defindex`. Served only where the
- * deployment enables the DeFindex native plugin (`PLUGINS_ENABLED=defindex`);
+ * Yield vaults on Stellar, `client.defindex`. Served only where the
+ * deployment enables the yield-vault native plugin (`PLUGINS_ENABLED=defindex`);
  * elsewhere every call is a 404.
  *
- * The payloads are DeFindex's own and are passed through untyped. Deposits and
+ * The payloads are the vaults' own and are passed through untyped. Deposits and
  * withdrawals come back as an unsigned transaction for the caller to sign and
  * hand to {@link submit}.
  */
@@ -56,7 +56,7 @@ export class DefindexManager {
     );
   }
 
-  /** Submit a signed DeFindex transaction (base64 XDR). */
+  /** Submit a signed vault transaction (base64 XDR). */
   public submit<T = unknown>(xdr: string): Promise<T> {
     return this.rest.post<T>(`${this.route}/submit`, { body: { xdr } });
   }

@@ -10,7 +10,7 @@ import type {
 } from '@/types/index';
 
 /**
- * Read-only analytics derived from the consumer's intents and deliveries —
+ * Read-only analytics derived from the consumer's intents and deliveries,
  * `client.analytics`. Powers dashboard-style Overview / Balances / Logs views.
  */
 export class AnalyticsManager {

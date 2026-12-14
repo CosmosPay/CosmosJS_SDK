@@ -19,9 +19,10 @@ export interface CrossChainSwapPage {
 }
 
 /**
- * Swaps between Stellar, Solana and Monad, settled by NEAR Intents —
- * `client.crossChainSwaps`. Mainnet only: a `dev` key can list assets and
- * quote, but creating answers `400 network_unsupported`. Both legs on one chain
+ * Swaps between any two of about 35 networks, settled through a deposit address
+ * made for the swap, `client.crossChainSwaps`. Quoting works with a test key
+ * (`dev`); opening a swap needs a production key, and creating with a test key
+ * answers `400 network_unsupported`. Both legs on one chain
  * is `client.swaps` with `chain`.
  *
  * @example
@@ -35,7 +36,7 @@ export interface CrossChainSwapPage {
 export class CrossChainSwapManager extends BaseManager<CrossChainSwap> {
   private readonly route = '/cross-chain-swaps';
 
-  /** The tokens NEAR Intents can swap on Stellar, Solana and Monad. */
+  /** The tokens a cross-chain swap can use. */
   public async assets(): Promise<CrossChainAssetData[]> {
     const { data } = await this.rest.get<{ data: CrossChainAssetData[] }>(
       `${this.route}/assets`,
