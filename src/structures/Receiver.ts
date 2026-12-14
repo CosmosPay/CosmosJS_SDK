@@ -16,7 +16,7 @@ import { Base } from '@/structures/Base';
 import type { BankAccountPage, ReceiverWalletPage } from '@/managers/KycManager';
 
 /**
- * A verified identity — the thing both ramps hang off.
+ * A verified identity, the thing both ramps hang off.
  *
  * Everything a receiver owns is reachable from the instance
  * (`receiver.addBankAccount(…)`, `receiver.wallets()`), because the alternative is
@@ -94,7 +94,7 @@ export class Receiver extends Base<ReceiverData> {
    * {@link Receiver.dossierVersion}, so approving a receiver that was edited since
    * you read it is a `409 kyc_state_invalid` rather than a silent approval of data
    * you never saw. Call {@link Receiver.fetch} and review again, or pass
-   * `expected_version` yourself — including `undefined`, which approves whatever
+   * `expected_version` yourself, including `undefined`, which approves whatever
    * is stored now.
    */
   public approve(options: ApproveReceiverOptions = {}): Promise<ReceiverData> {
@@ -132,7 +132,7 @@ export class Receiver extends Base<ReceiverData> {
     return this.client.kyc.wallets(this.id, options);
   }
 
-  /** Add a fiat bank account — where an off-ramp pays out. */
+  /** Add a fiat bank account, where an off-ramp pays out. */
   public addBankAccount(options: CreateBankAccountOptions): Promise<BankAccountData> {
     return this.client.kyc.addBankAccount(this.id, options);
   }

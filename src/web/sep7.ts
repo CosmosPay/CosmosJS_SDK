@@ -2,7 +2,7 @@
  * SEP-7 (`web+stellar:`) parsing and intent normalization.
  *
  * Cosmos Pay returns a SEP-7 URI for every intent. Browser wallets, however,
- * don't ingest those URIs from a dapp — so the web client parses the URI (or
+ * don't ingest those URIs from a dapp, so the web client parses the URI (or
  * the structured intent) into a {@link NormalizedIntent} it can turn into a
  * concrete transaction and hand to a wallet for signing.
  */
@@ -112,8 +112,8 @@ function looksLikeSep7(value: object): value is Sep7Request {
 }
 
 /**
- * Coerce any accepted input — a {@link PaymentIntentData}, a structure with
- * `toJSON()`, a parsed {@link Sep7Request}, or a raw SEP-7 URI string — into a
+ * Coerce any accepted input, a {@link PaymentIntentData}, a structure with
+ * `toJSON()`, a parsed {@link Sep7Request}, or a raw SEP-7 URI string, into a
  * {@link NormalizedIntent}. If the structured intent only exposes a URI, that
  * URI is parsed and merged so callback/network details survive.
  */

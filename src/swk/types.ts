@@ -4,14 +4,14 @@
  * WHY A COPY INSTEAD OF AN IMPORT. A module is one small class; depending on the
  * whole kit to describe it would put a UI library (and, when this was measured, 22
  * dev advisories) into an SDK whose own dependency list is empty. The kit is what a
- * CONSUMER installs — this package only has to produce something that fits it.
+ * CONSUMER installs: this package only has to produce something that fits it.
  *
  * The shapes below are transcribed from `@creit.tech/stellar-wallets-kit@2.6`
  * (`esm/types/mod.d.ts`) and are structural, so a module written against them is
  * assignable to the kit's `ModuleInterface` without either side knowing about the
  * other. The one place structural typing does not reach is `moduleType`: the kit
  * declares it as a string ENUM, and TypeScript does not accept a plain string
- * literal for one. `CosmosWalletModule` is therefore generic in that property —
+ * literal for one. `CosmosWalletModule` is therefore generic in that property,
  * pass the kit's own `ModuleType.HOT_WALLET` and it type-checks exactly; pass
  * nothing and you get the same string at runtime.
  *
@@ -32,7 +32,7 @@ export type SwkModuleTypeValue = (typeof SwkModuleType)[keyof typeof SwkModuleTy
 
 /**
  * What a module rejects with. The kit's `parseError` reads `code`, `message` and
- * `ext` off whatever it catches, so a plain object is the native shape — and `-3`
+ * `ext` off whatever it catches, so a plain object is the native shape, and `-3`
  * is the code its own modules use for "this wallet cannot do that".
  */
 export interface IKitError {
@@ -59,8 +59,8 @@ export interface SwkSignOptions {
 
 /**
  * The kit's `ModuleInterface`, minus the optional members Cosmos Pay Wallet does not
- * implement. `TModuleType` exists only so the kit's enum can flow through — see
- * the header.
+ * implement. `TModuleType` exists only so the kit's enum can flow through (see
+ * the header).
  */
 export interface SwkModule<TModuleType extends string = SwkModuleTypeValue> {
   moduleType: TModuleType;

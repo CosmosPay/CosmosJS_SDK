@@ -31,7 +31,7 @@ export interface ValidationOutcome {
 }
 
 /**
- * Manages Stellar payment intents — `client.paymentIntents`.
+ * Manages Stellar payment intents, `client.paymentIntents`.
  *
  * @example
  * const intent = await client.paymentIntents.createTx({
@@ -72,7 +72,7 @@ export class PaymentIntentManager extends BaseManager<PaymentIntent> {
   }
 
   /**
-   * Every status change an intent went through, oldest first — who moved it
+   * Every status change an intent went through, oldest first, who moved it
    * (`api`, `validate`, `observer`, `system`), when, and with which transaction.
    */
   public transitions(id: string): Promise<PaymentIntentTransitionData[]> {

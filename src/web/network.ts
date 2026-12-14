@@ -4,8 +4,8 @@
  * The web client has to figure out *which* network a payment targets (to pick
  * the right passphrase, Horizon endpoint and wallet network label) without the
  * integrator having to spell it out. It derives that from whatever the intent
- * carries — a passphrase, a `PUBLIC`/`TESTNET` label, or a SEP-7
- * `network_passphrase` — and falls back to public mainnet.
+ * carries, a passphrase, a `PUBLIC`/`TESTNET` label, or a SEP-7
+ * `network_passphrase`: and falls back to public mainnet.
  */
 
 import type { NetworkConfig, StellarNetwork } from '@/web/types';

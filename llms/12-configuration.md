@@ -2,14 +2,14 @@
 
 ```ts
 new Client({
-  apiKey: 'prod_xxx',            // required — the only thing you normally set
+  apiKey: 'prod_xxx',            // required: the only thing you normally set
   webhookSecret: 'whsec_...',    // default secret for the webhook listener
   timeout: 30_000,               // ms (default 30000)
   retries: 2,                    // network errors / 429 / 5xx (default 2)
   headers: { 'X-Trace': 'abc' }, // extra headers on every request
   fetch: customFetch,            // custom fetch implementation
 
-  // Advanced / internal — pre-filled from Client.shared, rarely overridden:
+  // Advanced / internal, pre-filled from Client.shared, rarely overridden:
   baseURL: 'https://api.cosmospay.lat/cosmos-api', // gateway URL (default)
   version: 'v1',                 // route prefix
   gatewaySecret: '...',          // direct access (X-Gateway-Secret), local dev
@@ -19,7 +19,7 @@ new Client({
 
 ## Environment variables (convention)
 
-The SDK reads nothing from the environment itself — you pass values in. Common
+The SDK reads nothing from the environment itself: you pass values in. Common
 convention used across the docs/examples:
 
 | Var | Used for |

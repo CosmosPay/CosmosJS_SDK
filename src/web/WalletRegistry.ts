@@ -1,7 +1,7 @@
 /**
  * Registry + auto-detection for wallet adapters.
  *
- * Holds adapters in priority order and picks the right one automatically — the
+ * Holds adapters in priority order and picks the right one automatically: the
  * caller never has to name a provider. Detection is just "ask each adapter if
  * it's available, take the first that says yes," honoring an optional preference.
  */

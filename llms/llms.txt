@@ -2,7 +2,7 @@
 
 > Object-oriented JavaScript/TypeScript SDK for the Cosmos Pay Payments API:
 > Stellar SEP-7 payment intents, webhooks, products, customers and analytics.
-> Two entry points — `@cosmosapp/pay_sdk` (server) and `@cosmosapp/pay_sdk/web`
+> Two entry points: `@cosmosapp/pay_sdk` (server) and `@cosmosapp/pay_sdk/web`
 > (browser wallets: Freighter, xBull, Rabet, LOBSTR, Albedo).
 
 Key facts an integrator must know: the network is chosen by the API key type
@@ -13,7 +13,7 @@ Node ≥ 18. The flow has three steps: server creates an intent →
 browser completes it with the user's wallet (`WebClient.pay`) →
 server validates the resulting txHash (which fires a webhook).
 
-The files below are atomic and self-contained — read the ones relevant to the task.
+The files below are atomic and self-contained, so read the ones relevant to the task.
 
 ## Docs
 
@@ -35,9 +35,9 @@ The files below are atomic and self-contained — read the ones relevant to the 
 ## Recipes
 
 - [Recipes](./14-recipes.md): checkout, donations, idempotent webhooks, reconciliation, testnet/mainnet
-- [Swaps](./15-swaps.md): same-chain swaps (Stellar DEX, Jupiter on Solana, Kuru Flow on Monad) and cross-chain swaps (NEAR Intents)
+- [Swaps](./15-swaps.md): same-chain swaps (Stellar DEX, Solana's market, Monad's market) and cross-chain swaps between about 35 networks
 - [Private payments](./16-private-payments.md): payments whose amount is hidden on-chain (Stellar Testnet for now, 0.18% commission)
-- [USDT0](./17-usdt0.md): send USDT0 from Stellar to EVM networks through LayerZero (mainnet only)
+- [USDT0](./17-usdt0.md): send USDT0 from Stellar to EVM networks through the USDT0 bridge (mainnet only)
 - [Wallets](./18-wallets.md): `@cosmosapp/pay_sdk/wallets`, every Stellar, EVM and Solana wallet in the browser behind one shape (connect, sign, send)
 - [Checkout sessions](./19-checkout-sessions.md): one purchase, every way to pay it, one webhook (`CHECKOUT_SESSION_COMPLETED`)
 

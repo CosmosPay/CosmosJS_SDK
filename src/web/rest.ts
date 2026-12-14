@@ -4,7 +4,7 @@
  * Unlike the server-side {@link REST}, this one has zero Node dependencies (no
  * `node:events`) so the web entry stays clean in any bundler. It reuses the
  * shared error classes and powers the *optional* convenience methods of
- * {@link WebClient} (`createPay`, `validate`, …) — the core sign/submit flow
+ * {@link WebClient} (`createPay`, `validate`, …), the core sign/submit flow
  * works without it.
  */
 

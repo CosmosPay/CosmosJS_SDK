@@ -51,7 +51,7 @@ export interface BankAccountPage {
 }
 
 /**
- * KYC / KYB — `client.kyc`.
+ * KYC / KYB, `client.kyc`.
  *
  * A receiver is the verified identity both ramps hang off: an on-ramp pays INTO
  * one of its wallets, an off-ramp pays OUT to one of its bank accounts, and
@@ -59,7 +59,7 @@ export interface BankAccountPage {
  *
  * The order is not obvious and the API will not guess it for you:
  *
- *   1. `termsOfService()` — the acceptance the provider requires up front, which
+ *   1. `termsOfService()`, the acceptance the provider requires up front, which
  *      returns a `tos_id`.
  *   2. `upload()` each document, keeping the `file_url` it returns.
  *   3. `createReceiver()` with those URLs and the `tos_id`.
@@ -109,7 +109,7 @@ export class KycManager extends BaseManager<Receiver> {
   }
 
   /**
-   * Update a receiver — the same fields as creation, all optional. Once the receiver
+   * Update a receiver, the same fields as creation, all optional. Once the receiver
    * exists at the provider, identity fields need an elevated key; see
    * {@link UpdateReceiverOptions}.
    */
@@ -208,7 +208,7 @@ export class KycManager extends BaseManager<Receiver> {
 
   /* ---------------------------- bank accounts ---------------------------- */
 
-  /** Add a fiat bank account for a receiver — where an off-ramp pays out. */
+  /** Add a fiat bank account for a receiver, where an off-ramp pays out. */
   public addBankAccount(
     receiverId: string,
     options: CreateBankAccountOptions,
@@ -240,7 +240,7 @@ export class KycManager extends BaseManager<Receiver> {
 
   /**
    * Upload a KYC document and get back the `file_url` every `*_file` field
-   * expects. Documents are uploaded first and referenced by URL — the receiver
+   * expects. Documents are uploaded first and referenced by URL: the receiver
    * payload never carries bytes.
    */
   public upload(file: unknown): Promise<KycUploadData> {
@@ -263,7 +263,7 @@ export class KycManager extends BaseManager<Receiver> {
 
   /**
    * The field schema a given rail requires. The authority on which of the ~70
-   * rail-specific bank-account fields to send — read it at runtime rather than
+   * rail-specific bank-account fields to send: read it at runtime rather than
    * hard-coding a rail's shape.
    */
   public bankDetails(rail: string): Promise<BankDetailsData> {

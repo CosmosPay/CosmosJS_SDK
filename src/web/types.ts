@@ -1,7 +1,7 @@
 /**
  * Types for the browser ("web client") side of the SDK.
  *
- * The web client never talks to a Stellar wallet through SEP-7 deep links —
+ * The web client never talks to a Stellar wallet through SEP-7 deep links,
  * Freighter, xBull, Albedo, Rabet & co. don't consume `web+stellar:` URIs from
  * a dapp. Instead the SDK *adapts* the Cosmos Pay response into a concrete
  * Stellar transaction (XDR) and asks the detected wallet to sign it. These
@@ -57,8 +57,8 @@ export interface Sep7Request {
 
 /**
  * A normalized, wallet-agnostic view of "what to pay". The web client coerces
- * every accepted input — the server's {@link PaymentIntentData}, a parsed
- * {@link Sep7Request}, or a raw SEP-7 URI string — into this shape before
+ * every accepted input, the server's {@link PaymentIntentData}, a parsed
+ * {@link Sep7Request}, or a raw SEP-7 URI string, into this shape before
  * building a transaction.
  */
 export interface NormalizedIntent {
@@ -160,7 +160,7 @@ export interface ConnectResult {
 export interface PayOptions {
   /**
    * Force a specific wallet by id (e.g. `Wallets.FREIGHTER`). By default the
-   * client auto-detects — you don't need to pass this.
+   * client auto-detects, you don't need to pass this.
    */
   wallet?: WalletId;
   /**
@@ -170,7 +170,7 @@ export interface PayOptions {
   amount?: string;
   /**
    * For `pay` intents, the source account to build from. Defaults to the
-   * connected wallet's address — you normally never set this.
+   * connected wallet's address, you normally never set this.
    */
   source?: string;
   /** Skip Horizon submission and just return the signed XDR. */
@@ -197,7 +197,7 @@ export interface PayResult {
   network: StellarNetwork;
   /** The signed transaction envelope (base64 XDR). */
   signedXdr: string;
-  /** The transaction hash (hex) — stable whether submitted to Horizon or a callback. */
+  /** The transaction hash (hex), stable whether submitted to Horizon or a callback. */
   txHash: string;
   /** Whether the transaction was broadcast (to Horizon or the SEP-7 callback). */
   submitted: boolean;

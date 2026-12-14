@@ -3,7 +3,7 @@ import { DEFAULT_BASE_URL, DEFAULT_VERSION } from '@/util/Constants';
 /**
  * Internal ("shared") configuration that Cosmos Pay maintains on the user's
  * behalf. These are the gateway / infrastructure details an integrator should
- * **not** have to know about — they're pre-filled here so that, in practice, the
+ * **not** have to know about: they're pre-filled here so that, in practice, the
  * only credential a user provides is their `apiKey`.
  *
  * Every value is overridable (per-client via {@link ClientOptions}, or globally

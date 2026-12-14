@@ -17,12 +17,12 @@ import type {
 } from '@/types/index';
 
 /**
- * Payment handles — `client.aliases`. A handle names one or more Stellar
+ * Payment handles, `client.aliases`. A handle names one or more Stellar
  * addresses, so a payer can send to `@ada` instead of a 56-character key.
  *
  * Every address on a handle proved control of itself: claiming a handle or
  * pointing it somewhere new takes a signature, by that address, over a
- * challenge the server issued. The SDK never holds the key — ask for a
+ * challenge the server issued. The SDK never holds the key: ask for a
  * challenge, sign its `message` where the key lives, and send the signature
  * back.
  *
@@ -58,7 +58,7 @@ export class AliasManager {
     return this.rest.get<AliasAvailabilityData>(`${this.route}/availability/${encodeURIComponent(name)}`);
   }
 
-  /** Which handles point at an address — the reverse lookup. */
+  /** Which handles point at an address, the reverse lookup. */
   public byAddress(address: string, options: { network?: string } = {}): Promise<AliasByAddressData> {
     return this.rest.get<AliasByAddressData>(`${this.route}/by-address/${encodeURIComponent(address)}`, {
       query: { network: options.network },

@@ -5,19 +5,19 @@
  * and it gets there two different ways:
  *
  *   extension  the browser extension's content script injects it at document start,
- *              so the global is simply there — nothing to configure.
+ *              so the global is simply there, nothing to configure.
  *   hosted     the wallet also runs as a plain web page, and a site opts in by
  *              loading `<wallet origin>/cosmos-wallet.js`. Each call then opens the
  *              wallet's own approval window. Nothing is installed.
  *
- * One module for both, because everything above the provider — the SDK's wallet
- * adapter and the Stellar Wallets Kit module — cares about the same five methods
+ * One module for both, because everything above the provider, the SDK's wallet
+ * adapter and the Stellar Wallets Kit module, cares about the same five methods
  * and not at all about how they arrived.
  *
  * WHY THE SCRIPT IS LOADED ONCE AND MEMOISED AS A PROMISE: `isAvailable()` and
  * `getAddress()` can be called in the same tick (a kit rendering its modal does
  * exactly that), and two `<script>` tags for one provider is a race whose loser
- * silently wins — the second load finds `window.cosmosWallet` already defined and
+ * silently wins, the second load finds `window.cosmosWallet` already defined and
  * bails, and whichever promise settles last is the one the caller reads.
  */
 
@@ -43,7 +43,7 @@ export interface CosmosWalletProvider {
     message: string,
     opts?: { networkPassphrase?: string; address?: string },
   ): Promise<{ signedMessage: string; signerAddress?: string; domain?: string }>;
-  /** SEP-7 `web+stellar:pay…` — the wallet builds, signs and submits it. */
+  /** SEP-7 `web+stellar:pay…`, the wallet builds, signs and submits it. */
   requestPayment?(uri: string): Promise<{ hash: string; signerAddress?: string }>;
 }
 
@@ -55,7 +55,7 @@ export interface CosmosProviderOptions {
    */
   provider?: CosmosWalletProvider;
   /**
-   * Origin of a hosted Cosmos Pay Wallet — e.g. `https://wallet.cosmospay.lat`. Set it
+   * Origin of a hosted Cosmos Pay Wallet, e.g. `https://wallet.cosmospay.lat`. Set it
    * to support users who have not installed the extension: the provider script is
    * pulled from that origin on first use, and signing happens in the wallet's own
    * window on its own origin. Leave it unset to require the extension.
@@ -63,7 +63,7 @@ export interface CosmosProviderOptions {
   walletUrl?: string;
   /**
    * How long to wait for that script, in ms. The kit gives a module 1000ms to answer
-   * `isAvailable()`, which is why availability never waits for this — see
+   * `isAvailable()`, which is why availability never waits for this, see
    * `CosmosWalletModule`.
    */
   loadTimeoutMs?: number;
@@ -116,7 +116,7 @@ export function loadHostedProvider(
     };
     const timer = setTimeout(() => done(injectedProvider()), timeoutMs);
 
-    // A tag for this exact src may already be on the page — the site can ship it
+    // A tag for this exact src may already be on the page, the site can ship it
     // itself, which is the documented integration. Reuse it instead of adding a
     // second one; `onload` on an already-loaded script never fires, so the
     // provider is read directly in that case.
@@ -148,7 +148,7 @@ export function loadHostedProvider(
 }
 
 /**
- * The provider to act on: the injected one, the host's, or the hosted build's —
+ * The provider to act on: the injected one, the host's, or the hosted build's,
  * in that order. `undefined` when Cosmos Pay Wallet cannot be reached at all.
  */
 export async function resolveProvider(

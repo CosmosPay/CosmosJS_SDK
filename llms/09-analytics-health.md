@@ -1,6 +1,6 @@
 # Analytics & health
 
-## Analytics (read-only) — `client.analytics`
+## Analytics (read-only): `client.analytics`
 
 ```ts
 const summary  = await client.analytics.summary();   // totals, volume, webhook health, 30-day series
@@ -41,12 +41,12 @@ bucket is a zero.
 // }
 ```
 
-The `volumeUsd` fields value each asset at NEAR Intents' current reference price:
+The `volumeUsd` fields value each asset at the current reference price:
 an indicative figure at today's price, null when those prices could not be read.
 Private payments run on Stellar Testnet only for now, so a production key counts
 none; their field is named `zkPayments` after the API's `/v1/zk-payments` route.
 
-## Health (public probes) — `client.health`
+## Health (public probes): `client.health`
 
 ```ts
 await client.health.liveness();        // → true when the service is up

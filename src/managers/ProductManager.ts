@@ -9,11 +9,11 @@ import { BaseManager } from '@/managers/BaseManager';
 type ProductDeletedData = { id: string; deleted: boolean };
 
 /**
- * Manages products / prices — `client.products`.
+ * Manages products / prices, `client.products`.
  *
  * @example
  * const product = await client.products.create({
- *   name: 'Pro plan — monthly', amount: '49.00', assetCode: 'USDC',
+ *   name: 'Pro plan, monthly', amount: '49.00', assetCode: 'USDC',
  * });
  */
 export class ProductManager extends BaseManager<Product> {

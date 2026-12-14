@@ -4,7 +4,7 @@
  * The web client only needs the Stellar SDK for the cases a wallet can't do on
  * its own: turning a Cosmos Pay `pay` intent into a concrete payment XDR,
  * computing a transaction hash, and submitting to Horizon. To keep the package
- * dependency-free for server users, the SDK is an *optional* peer dependency —
+ * dependency-free for server users, the SDK is an *optional* peer dependency,
  * it's lazy-imported on demand, or you can inject it via `new WebClient({
  * stellarSdk })`.
  */
@@ -120,7 +120,7 @@ export async function buildPaymentXdr(
   const amount = input.amount ?? intent.amount;
   if (!amount) {
     throw new Error(
-      'This intent has no fixed amount — pass `{ amount }` so the payment can be built.',
+      'This intent has no fixed amount: pass `{ amount }` so the payment can be built.',
     );
   }
 

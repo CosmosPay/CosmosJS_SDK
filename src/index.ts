@@ -1,9 +1,9 @@
 /**
- * @cosmosapp/pay_sdk — object-oriented SDK for the Cosmos Pay Payments API.
+ * @cosmosapp/pay_sdk: object-oriented SDK for the Cosmos Pay Payments API.
  *
  * @example
  * import { Client } from '@cosmosapp/pay_sdk';
- * // The gateway URL is pre-configured — you only bring your API key.
+ * // The gateway URL is pre-configured: you only bring your API key.
  * const client = new Client({ apiKey: process.env.COSMOS_PAY_API_KEY });
  */
 
@@ -96,7 +96,7 @@ export {
 } from '@/util/Webhooks';
 export type { VerifyWebhookOptions } from '@/util/Webhooks';
 
-// Shared / internal configuration (gateway URL, version, secrets) — maintained
+// Shared / internal configuration (gateway URL, version, secrets), maintained
 // by Cosmos Pay so users only bring their apiKey.
 export { shared, resolveShared } from '@/util/shared';
 export type { SharedConfig } from '@/util/shared';
@@ -113,7 +113,7 @@ export {
 } from '@/util/Constants';
 export type { ClientEvent } from '@/util/Constants';
 
-// Typed catalogs — assets (with verified issuers), wallets and address helpers
+// Typed catalogs, assets (with verified issuers), wallets and address helpers
 export {
   Assets,
   TestnetAssets,
