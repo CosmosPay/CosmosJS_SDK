@@ -14,7 +14,7 @@ import { BaseManager } from '@/managers/BaseManager';
 type CustomerDeletedData = { id: string; deleted: boolean };
 
 /**
- * Manages customers — `client.customers`.
+ * Manages customers, `client.customers`.
  *
  * @example
  * const customer = await client.customers.create({

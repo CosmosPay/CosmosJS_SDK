@@ -43,7 +43,7 @@ export const WebhookEventType = {
   PaymentIntentFailed: 'PAYMENT_INTENT_FAILED',
   PaymentIntentCancelled: 'PAYMENT_INTENT_CANCELLED',
   PaymentIntentDeleted: 'PAYMENT_INTENT_DELETED',
-  // Fiat (BlindPay), re-emitted once the server syncs them.
+  // Fiat: re-emitted once the server syncs them.
   ReceiverUpdated: 'RECEIVER_UPDATED',
   PayinCreated: 'PAYIN_CREATED',
   PayinUpdated: 'PAYIN_UPDATED',
@@ -63,7 +63,7 @@ export const WebhookEventType = {
   LiquiditySucceeded: 'LIQUIDITY_SUCCEEDED',
   LiquidityFailed: 'LIQUIDITY_FAILED',
   LiquidityExpired: 'LIQUIDITY_EXPIRED',
-  // Cross-chain swaps (NEAR Intents).
+  // Cross-chain swaps.
   CrossChainSwapCreated: 'CROSS_CHAIN_SWAP_CREATED',
   CrossChainSwapUpdated: 'CROSS_CHAIN_SWAP_UPDATED',
   CrossChainSwapSucceeded: 'CROSS_CHAIN_SWAP_SUCCEEDED',
@@ -142,14 +142,14 @@ export type LiquidityOperationStatus =
 
 /** Body for `POST /v1/payment-intents/tx`. */
 export interface CreateTxPaymentIntentOptions {
-  /** Payer's Stellar account — the transaction source. A registered address-book name also works. */
+  /** Payer's Stellar account, the transaction source. A registered address-book name also works. */
   source: string;
   /** Payee's Stellar account. A registered address-book name also works. */
   destination: string;
   /** Amount as a decimal string (max 7 decimals). */
   amount: string;
   /**
-   * Typed asset (e.g. `Assets.USDC` or `defineAsset(...)`) — fills `assetCode`
+   * Typed asset (e.g. `Assets.USDC` or `defineAsset(...)`): fills `assetCode`
    * and `assetIssuer` for you. Takes a back seat to explicit code/issuer below.
    */
   asset?: AssetRef;
@@ -184,7 +184,7 @@ export interface CreatePayPaymentIntentOptions {
   /** Amount the destination should receive. Omit to let the user enter it (e.g. donations). */
   amount?: string;
   /**
-   * Typed asset (e.g. `Assets.USDC` or `defineAsset(...)`) — fills `assetCode`
+   * Typed asset (e.g. `Assets.USDC` or `defineAsset(...)`): fills `assetCode`
    * and `assetIssuer` for you. Takes a back seat to explicit code/issuer below.
    */
   asset?: AssetRef;
@@ -314,7 +314,7 @@ export interface WebhookEndpointData {
 
 /** Raw webhook endpoint payload including the one-time signing secret. */
 export interface WebhookEndpointWithSecretData extends WebhookEndpointData {
-  /** HMAC signing secret — shown once. Store it securely. */
+  /** HMAC signing secret, shown once. Store it securely. */
   secret: string;
 }
 
@@ -373,7 +373,7 @@ export interface WebhookEventDataMap {
   PAYMENT_INTENT_FAILED: PaymentIntentData;
   PAYMENT_INTENT_CANCELLED: PaymentIntentData;
   PAYMENT_INTENT_DELETED: PaymentIntentData;
-  /** Identity and state only — ids, status, rails; never personal data. */
+  /** Identity and state only, ids, status, rails; never personal data. */
   RECEIVER_UPDATED: Record<string, unknown>;
   PAYIN_CREATED: Record<string, unknown>;
   PAYIN_UPDATED: Record<string, unknown>;
@@ -425,7 +425,7 @@ export type TypedWebhookEvent<K extends keyof WebhookEventDataMap> = Omit<
   'type'
 > & { type: K };
 
-/** Any webhook event — narrow on `type` to get `data` typed. */
+/** Any webhook event, narrow on `type` to get `data` typed. */
 export type AnyWebhookEvent = {
   [K in keyof WebhookEventDataMap]: TypedWebhookEvent<K>;
 }[keyof WebhookEventDataMap];
@@ -690,7 +690,7 @@ export interface AnalyticsSeriesBucket {
   /** Settled volume, every asset added, as a decimal string. */
   volume: string;
   /**
-   * Settled volume in USD with two decimals, at NEAR Intents' current reference
+   * Settled volume in USD with two decimals, at the current reference
    * price for each asset (indicative, today's price). Null only when the bucket
    * has settled payments and those prices could not be read.
    */
@@ -740,11 +740,11 @@ export interface AnalyticsSeriesSwapBucket extends AnalyticsSeriesOutcomeCounts 
 export interface AnalyticsSeriesSwapsByKind {
   /** Stellar DEX swaps. */
   dex: number;
-  /** Solana (Jupiter) and Monad (Kuru Flow) swaps. Mainnet only. */
+  /** Solana and Monad swaps. Mainnet only. */
   chain: number;
-  /** Swaps between networks through NEAR Intents. Mainnet only. */
+  /** Swaps between networks. Mainnet only. */
   crossChain: number;
-  /** USDT0 sent from Stellar to an EVM network through LayerZero. Mainnet only. */
+  /** USDT0 sent from Stellar to an EVM network through the USDT0 bridge. Mainnet only. */
   usdt0: number;
 }
 
@@ -888,15 +888,56 @@ export interface HealthCheckData {
 
 /**
  * The chain a same-chain swap runs on. `stellar` (the default when omitted) is
- * the Stellar DEX; `solana` goes through Jupiter and `monad` through Kuru Flow,
+ * the Stellar DEX; `solana` goes through Solana's market and `monad` through Monad's market,
  * both mainnet only.
  */
 export type SwapChain = 'stellar' | 'solana' | 'monad';
 
+/**
+ * A network id a cross-chain swap can start or end on (about 35 networks,
+ * Stellar, Solana and Monad among them).
+ */
+export type CrossChainNetwork =
+  | 'stellar'
+  | 'solana'
+  | 'monad'
+  | 'eth'
+  | 'base'
+  | 'arb'
+  | 'op'
+  | 'bsc'
+  | 'pol'
+  | 'avax'
+  | 'gnosis'
+  | 'bera'
+  | 'scroll'
+  | 'xlayer'
+  | 'abs'
+  | 'plasma'
+  | 'hood'
+  | 'hypercore'
+  | 'btc'
+  | 'ltc'
+  | 'doge'
+  | 'bch'
+  | 'dash'
+  | 'zec'
+  | 'xrp'
+  | 'tron'
+  | 'ton'
+  | 'near'
+  | 'sui'
+  | 'aptos'
+  | 'movement'
+  | 'starknet'
+  | 'cardano'
+  | 'aleo'
+  | 'fogo';
+
 /** The chains off Stellar, whose swaps come back as a {@link ChainSwapData}. */
 export type OtherSwapChain = Exclude<SwapChain, 'stellar'>;
 
-/** Body for `POST /v1/swaps/quote` (pricing only; no fee parameter — the fee is enforced server-side per organization). */
+/** Body for `POST /v1/swaps/quote` (pricing only; no fee parameter, the fee is enforced server-side per organization). */
 export interface QuoteSwapOptions {
   /** Which chain to swap on. Omitted means Stellar. */
   chain?: SwapChain;
@@ -1059,7 +1100,7 @@ export interface EvmCallData {
   chainId: number;
 }
 
-/** Raw Solana or Monad swap (`chain_swap`), built by Jupiter or Kuru Flow. */
+/** Raw Solana or Monad swap (`chain_swap`), built for the chain's market. */
 export interface ChainSwapData {
   id: string;
   chain: OtherSwapChain;
@@ -1111,7 +1152,7 @@ export interface ChainSwapSubmitOutcomeData {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Cross-chain swaps (NEAR Intents)
+// Cross-chain swaps
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Where a cross-chain swap stands. SUCCEEDED, REFUNDED and FAILED are final. */
@@ -1128,11 +1169,11 @@ export const CrossChainSwapStatus = {
 export type CrossChainSwapStatus =
   (typeof CrossChainSwapStatus)[keyof typeof CrossChainSwapStatus];
 
-/** A token NEAR Intents can swap on one of the supported chains. */
+/** A token a cross-chain swap can use, on one of the supported networks. */
 export interface CrossChainAssetData {
-  chain: SwapChain;
+  chain: CrossChainNetwork;
   symbol: string;
-  /** NEAR Intents' id for the asset. */
+  /** The route's id for the asset. */
   assetId: string;
   decimals: number;
   /** SPL mint, ERC-20 address or Stellar issuer; null for the native coin. */
@@ -1141,13 +1182,13 @@ export interface CrossChainAssetData {
 
 /**
  * Body for `POST /v1/cross-chain-swaps/quote`. Both legs on one chain is not a
- * cross-chain swap — use `client.swaps` with `chain`.
+ * cross-chain swap: use `client.swaps` with `chain`.
  */
 export interface QuoteCrossChainSwapOptions {
-  originChain: SwapChain;
+  originChain: CrossChainNetwork;
   /** Native ticker, a symbol listed once, a contract, or Stellar `CODE:ISSUER`. */
   originAsset: string;
-  destinationChain: SwapChain;
+  destinationChain: CrossChainNetwork;
   destinationAsset: string;
   /** Gross amount of the origin asset, in its own units. */
   amount: string;
@@ -1167,7 +1208,7 @@ export interface CreateCrossChainSwapOptions extends QuoteCrossChainSwapOptions 
 export interface CrossChainQuoteData {
   network: string;
   origin: {
-    chain: SwapChain;
+    chain: CrossChainNetwork;
     asset: string;
     assetId: string;
     contract: string | null;
@@ -1175,22 +1216,22 @@ export interface CrossChainQuoteData {
     amountUsd: string | null;
   };
   destination: {
-    chain: SwapChain;
+    chain: CrossChainNetwork;
     asset: string;
     assetId: string;
     contract: string | null;
     amount: string;
     amountUsd: string | null;
-    /** Below this NEAR Intents refunds instead of filling. */
+    /** Below this the route refunds instead of filling. */
     minimum: string;
   };
-  /** The plan commission, taken by NEAR Intents out of the input. */
+  /** The plan commission, taken out of the input. */
   fee: { bps: number; amount: string; asset: string };
   slippageBps: number;
   timeEstimateSeconds: number;
 }
 
-/** A settlement transaction NEAR Intents reports. */
+/** A settlement transaction the route reports. */
 export interface CrossChainTransactionData {
   hash: string;
   explorerUrl: string;
@@ -1200,13 +1241,13 @@ export interface CrossChainTransactionData {
 export interface CrossChainSwapData {
   id: string;
   status: CrossChainSwapStatus;
-  /** NEAR Intents' own status word, verbatim. */
+  /** The route's own status word, verbatim. */
   providerStatus: string;
   network: string;
-  originChain: SwapChain;
+  originChain: CrossChainNetwork;
   originAsset: string;
   originContract: string | null;
-  destinationChain: SwapChain;
+  destinationChain: CrossChainNetwork;
   destinationAsset: string;
   destinationContract: string | null;
   amountIn: string;
@@ -1232,7 +1273,7 @@ export interface CrossChainSwapData {
   destinationTxHashes: CrossChainTransactionData[] | null;
   timeEstimateSeconds: number;
   correlationId: string;
-  /** NEAR Intents' signature over the quote and deposit address — keep it. */
+  /** The route's signature over the quote and deposit address, keep it. */
   quoteSignature: string;
   idempotencyKey: string | null;
   expiresAt: string;
@@ -1342,7 +1383,7 @@ export interface LiquidityReserveData {
 export interface LiquidityPoolData {
   id: string;
   network: string;
-  /** Pool fee in basis points — 30 for every constant-product pool today. */
+  /** Pool fee in basis points, 30 for every constant-product pool today. */
   feeBp: number;
   totalTrustlines: string;
   totalShares: string;
@@ -1437,7 +1478,7 @@ export type ActivitySource = 'wallet' | 'dashboard' | 'server' | 'sdk';
 /** Severity of an event. */
 export type ActivityLevel = 'debug' | 'info' | 'warn' | 'error';
 
-/** One event to report. Always batched — see {@link ReportActivityOptions}. */
+/** One event to report. Always batched, see {@link ReportActivityOptions}. */
 export interface ActivityEventInput {
   /** Dotted event name, e.g. `payment.submitted`. */
   type: string;
@@ -1597,7 +1638,7 @@ export interface CreatePayinQuoteOptions {
   wallet_id?: string;
 }
 
-/** Raw payin quote. Expires quickly — read `expires_at` before acting on it. */
+/** Raw payin quote. Expires quickly, read `expires_at` before acting on it. */
 export interface PayinQuoteData {
   id: string;
   /** Unix seconds (~5 minutes out). */
@@ -1652,7 +1693,7 @@ export interface CreateTrustlineOptions {
 }
 
 /**
- * Raw trustline response — a provider passthrough, which is why it is an open
+ * Raw trustline response, a provider passthrough, which is why it is an open
  * shape. It carries the unsigned envelope the customer signs; a wallet reads `xdr`
  * off it and must put that through its own signing guard before signing.
  */
@@ -1675,7 +1716,7 @@ export interface CreateVirtualAccountOptions {
   sole_proprietor_doc_file?: string;
 }
 
-/** Raw virtual account — a provider passthrough. */
+/** Raw virtual account, a provider passthrough. */
 export type VirtualAccountData = Record<string, unknown>;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1737,7 +1778,7 @@ export interface AuthorizePayoutOptions {
 }
 
 /**
- * Raw authorize response — the unsigned transaction, passed through from the
+ * Raw authorize response, the unsigned transaction, passed through from the
  * provider. Its `xdr` (Stellar) is what a wallet must bound against the quote the
  * user actually confirmed before signing it.
  */
@@ -1793,7 +1834,7 @@ export interface AttachPayoutDocumentOptions {
   description?: string;
 }
 
-/** Raw document response — a provider passthrough. */
+/** Raw document response, a provider passthrough. */
 export type PayoutDocumentData = Record<string, unknown>;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1837,7 +1878,7 @@ export interface ReceiverOwner {
 /**
  * Body for `POST /v1/kyc/receivers`.
  *
- * Every `*_file` field takes a `file_url` returned by {@link KycManager.upload} —
+ * Every `*_file` field takes a `file_url` returned by {@link KycManager.upload},
  * not the bytes. Upload first, then create the receiver with the URLs.
  */
 export interface CreateReceiverOptions {
@@ -1901,7 +1942,7 @@ export interface CreateReceiverOptions {
 }
 
 /**
- * Body for `PATCH /v1/kyc/receivers/:id` — the same fields, all optional.
+ * Body for `PATCH /v1/kyc/receivers/:id`, the same fields, all optional.
  *
  * Identity is reviewed before it reaches the provider, edits included. Until the
  * receiver is enabled, an edit that touches KYC data sends it back to
@@ -1922,7 +1963,7 @@ export interface ApproveReceiverOptions {
    * tenant can edit that data in between: an edit leaves the receiver in
    * `pending_review`, so without a version the approval lands on whatever is
    * stored when the request arrives and nobody can tell. Send it and a dossier
-   * that moved on is a `409 kyc_state_invalid` — re-read, review again, approve
+   * that moved on is a `409 kyc_state_invalid`: re-read, review again, approve
    * that version.
    *
    * {@link Receiver.approve} fills this in from the instance; omit it there only
@@ -1946,7 +1987,7 @@ export interface EnableReceiverOptions {
 
 /** Body for `PATCH /v1/kyc/receivers/:id/access`. */
 export interface SetReceiverAccessOptions {
-  /** `true` cuts this receiver off from both ramps — an admin kill switch. */
+  /** `true` cuts this receiver off from both ramps, an admin kill switch. */
   disabled: boolean;
 }
 
@@ -2051,8 +2092,8 @@ export type BankRail =
 /**
  * Body for `POST /v1/kyc/receivers/:receiverId/bank-accounts`.
  *
- * Only the fields every rail shares are named here. The rest — `pix_*`, `ted_*`,
- * `spei_*`, `swift_*`, `sepa_*`, `ach_cop_*`, some seventy of them — depend on
+ * Only the fields every rail shares are named here. The rest (`pix_*`, `ted_*`,
+ * `spei_*`, `swift_*`, `sepa_*`, `ach_cop_*`, some seventy of them) depend on
  * `type`, and the authority on which ones a given rail needs is
  * {@link KycManager.bankDetails}, at runtime. Enumerating them in a published type
  * would freeze a provider's field list into a release of this SDK and break the
@@ -2108,7 +2149,7 @@ export interface InitiateTosOptions {
 }
 
 /**
- * Raw terms-of-service response — a provider passthrough carrying the hosted URL
+ * Raw terms-of-service response, a provider passthrough carrying the hosted URL
  * the receiver has to visit.
  */
 export interface TermsOfServiceData {
@@ -2122,11 +2163,11 @@ export interface KycUploadData {
   [key: string]: unknown;
 }
 
-/** Raw response of the rails catalogue / a rail's field schema — passthroughs. */
+/** Raw response of the rails catalogue / a rail's field schema, passthroughs. */
 export type KycRailsData = unknown;
 export type BankDetailsData = unknown;
 
-/** Raw response of the wallet sign-message challenge — a provider passthrough. */
+/** Raw response of the wallet sign-message challenge, a provider passthrough. */
 export interface WalletSignMessageData {
   message?: string;
   [key: string]: unknown;
@@ -2136,7 +2177,7 @@ export interface WalletSignMessageData {
 // Payment intent history
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** One status change of a payment intent — `GET /v1/payment-intents/{id}/transitions`. */
+/** One status change of a payment intent, `GET /v1/payment-intents/{id}/transitions`. */
 export interface PaymentIntentTransitionData {
   id: string;
   intentId: string;
@@ -2160,7 +2201,7 @@ export interface ListRegistryAssetsOptions {
   verified?: boolean;
 }
 
-/** One `(code, issuer)` pair the server vouches for — or lists, unverified. */
+/** One `(code, issuer)` pair the server vouches for, or lists, unverified. */
 export interface RegistryAssetData {
   code: string;
   /** Issuing account, or `null` for native XLM. */
@@ -2170,7 +2211,7 @@ export interface RegistryAssetData {
   issuerName: string;
   /** The issuer's own on-chain `home_domain`, or empty when it publishes none. */
   issuerDomain: string;
-  /** The issuing account was checked against `issuerName` — identity, not quality. */
+  /** The issuing account was checked against `issuerName`, identity, not quality. */
   verified: boolean;
   /** Stellar Asset Contract id, when wrapped for Soroban. */
   contract: string | null;
@@ -2203,7 +2244,7 @@ export interface AliasAddressData {
   verifiedAt: string;
 }
 
-/** `GET /v1/aliases/resolve/{name}` — where to pay a handle. */
+/** `GET /v1/aliases/resolve/{name}`, where to pay a handle. */
 export interface AliasResolutionData {
   name: string;
   displayName: string;
@@ -2236,7 +2277,7 @@ export interface CreateAliasChallengeOptions {
   purpose?: AliasChallengePurpose;
 }
 
-/** A nonce to sign — `POST /v1/aliases/challenges`. */
+/** A nonce to sign, `POST /v1/aliases/challenges`. */
 export interface AliasChallengeData {
   nonce: string;
   /** The EXACT string to digest and sign. Sign this, never a string you rebuilt. */
@@ -2250,7 +2291,7 @@ export interface AliasChallengeData {
 /** Body for `POST /v1/aliases`. */
 export interface ClaimAliasOptions {
   name: string;
-  /** Recovery mailbox — required at claim time. */
+  /** Recovery mailbox, required at claim time. */
   email: string;
   /** The nonce from a CLAIM challenge. */
   nonce: string;
@@ -2287,7 +2328,7 @@ export interface CompleteAliasRecoveryOptions {
 /** An alias the caller owns. */
 export interface OwnedAliasData {
   id: string;
-  /** Normalized handle — the form uniqueness is decided on. */
+  /** Normalized handle, the form uniqueness is decided on. */
   name: string;
   /** As the claimant typed it. Display only. */
   displayName: string;
@@ -2316,7 +2357,7 @@ export interface AliasDeletedData {
 // Alias recovery (email)
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Answer of `POST /v1/aliases/:name/recovery` — the same whether or not the mailbox matches. */
+/** Answer of `POST /v1/aliases/:name/recovery`, the same whether or not the mailbox matches. */
 export interface AliasRecoveryStartedData {
   accepted: boolean;
 }
@@ -2360,7 +2401,7 @@ export interface PluginListData {
 
 /** Body for `PUT /v1/plugins/:slug/installation`. */
 export interface InstallPluginOptions {
-  /** Exactly the capabilities the plugin declares — consent is all or nothing. */
+  /** Exactly the capabilities the plugin declares, consent is all or nothing. */
   grantCapabilities: string[];
   config?: Record<string, unknown>;
 }
@@ -2378,7 +2419,7 @@ export interface PluginActionResultData<T = unknown> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// DeFindex vaults (native plugin, Stellar)
+// Yield vaults (native plugin, Stellar)
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Body for `POST /v1/defindex/vaults/:vault/deposit`. */
@@ -2599,18 +2640,18 @@ export interface PrivatePaymentsConfigData {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// USDT0 (Stellar to EVM networks through LayerZero)
+// USDT0 (Stellar to EVM networks through the USDT0 bridge)
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Where a USDT0 transfer stands. DELIVERED, FAILED and EXPIRED are final. */
 export const Usdt0TransferStatus = {
   /** Built, waiting for the signature. */
   Pending: 'PENDING',
-  /** On the Stellar ledger; LayerZero is delivering it. */
+  /** On the Stellar ledger; the bridge is delivering it. */
   Submitted: 'SUBMITTED',
   /** Credited on the destination network. */
   Delivered: 'DELIVERED',
-  /** The Stellar transaction failed, or LayerZero gave up on the message. */
+  /** The Stellar transaction failed, or the bridge gave up on the message. */
   Failed: 'FAILED',
   /** Never reached the ledger before `expiresAt`. */
   Expired: 'EXPIRED',
@@ -2653,7 +2694,7 @@ export interface QuoteUsdt0Options {
   /** The destination network. */
   to: Usdt0Destination;
   /**
-   * USDT0 to send, decimal with up to 7 places. The OFT carries 6: a 7th decimal
+   * USDT0 to send, decimal with up to 7 places. The bridge carries 6: a 7th decimal
    * is dust that stays in the account.
    */
   amount: string;
@@ -2710,10 +2751,10 @@ export interface Usdt0RecordTokenOptions {
   recordToken?: string;
 }
 
-/** Raw USDT0 quote: what is sent and arrives, the fees and the OFT's limits. */
+/** Raw USDT0 quote: what is sent and arrives, the fees and the the bridge's limits. */
 export interface Usdt0QuoteData {
   to: Usdt0Destination;
-  /** The destination network's LayerZero endpoint id. */
+  /** The destination network's bridge endpoint id. */
   eid: number;
   receives: Usdt0Receives;
   /** The amount asked for. */
@@ -2722,19 +2763,19 @@ export interface Usdt0QuoteData {
   feeBps: number;
   /** The commission in USDT0, out of `amount`, rounded down. */
   feeAmount: string;
-  /** What the OFT takes from the account: `amount` without its dust. */
+  /** What the bridge takes from the account: `amount` without its dust. */
   amountSent: string;
   /** What arrives on the destination network. */
   amountReceived: string;
-  /** The 7th decimal the OFT cannot carry; it stays in the account. */
+  /** The 7th decimal the bridge cannot carry; it stays in the account. */
   dust: string;
-  /** LayerZero's messaging fee, in XLM, paid on top of the USDT0. */
+  /** The bridge's messaging fee, in XLM, paid on top of the USDT0. */
   nativeFee: string;
-  /** What a transfer built now would offer LayerZero, in XLM (`nativeFee` plus 20%, the excess refunded). */
+  /** What a transfer built now would offer the bridge, in XLM (`nativeFee` plus 20%, the excess refunded). */
   nativeFeeLimit: string;
-  /** The smallest amount the OFT accepts, in USDT0. */
+  /** The smallest amount the bridge accepts, in USDT0. */
   minAmount: string;
-  /** The largest amount the OFT accepts, in USDT0. */
+  /** The largest amount the bridge accepts, in USDT0. */
   maxAmount: string;
 }
 
@@ -2748,22 +2789,22 @@ export interface Usdt0TransferData {
   /** The Stellar account that holds the USDT0, signs the transaction and pays its fees in XLM. */
   source: string;
   to: Usdt0Destination;
-  /** The destination network's LayerZero endpoint id. */
+  /** The destination network's bridge endpoint id. */
   eid: number;
   receives: Usdt0Receives;
   /** The EVM address credited, EIP-55. */
   recipient: string;
   /** The amount asked for. */
   amount: string;
-  /** What the OFT takes from the account: `amount` without its dust. */
+  /** What the bridge takes from the account: `amount` without its dust. */
   amountSent: string;
   /** What arrives, and the on-chain floor: the transaction fails rather than deliver less. */
   amountReceived: string;
   /** The dust left in the account (`amount` - `amountSent`). */
   dust: string;
-  /** LayerZero's quoted messaging fee, in XLM. */
+  /** The bridge's quoted messaging fee, in XLM. */
   nativeFee: string;
-  /** What the transaction offers LayerZero, in XLM: `nativeFee` plus a 20% buffer, the rest refunded. */
+  /** What the transaction offers the bridge, in XLM: `nativeFee` plus a 20% buffer, the rest refunded. */
   nativeFeeLimit: string;
   /** The Stellar network fee, in XLM. */
   networkFee: string;
@@ -2784,13 +2825,13 @@ export interface Usdt0TransferData {
   qr?: string | null;
   /** The Stellar transaction hash once it reached the network; null while PENDING or EXPIRED. */
   txHash: string | null;
-  /** LayerZero's message id (0x + 64 hex), once the transaction landed. */
+  /** The bridge's message id (0x + 64 hex), once the transaction landed. */
   guid: string | null;
   /** The destination network's transaction, once DELIVERED. */
   destinationTxHash: string | null;
-  /** LayerZero Scan's own status word, verbatim (`INFLIGHT`, `CONFIRMING`, `DELIVERED`, ...). */
+  /** The bridge explorer's own status word, verbatim (`INFLIGHT`, `CONFIRMING`, `DELIVERED`, ...). */
   scanStatus: string | null;
-  /** The transaction on LayerZero Scan, once it reached the network. */
+  /** The transaction on the bridge's explorer, once it reached the network. */
   scanUrl: string | null;
   /** Why a FAILED transfer failed. */
   failureReason: string | null;
@@ -2846,21 +2887,21 @@ export interface Usdt0RouteData {
   chain: Usdt0Destination;
   /** The network's display name. */
   name: string;
-  /** LayerZero endpoint id. */
+  /** Bridge endpoint id. */
   eid: number;
   receives: Usdt0Receives;
 }
 
-/** Raw `GET /v1/usdt0/routes`: where USDT0 can go, with the token and OFT a transfer uses. */
+/** Raw `GET /v1/usdt0/routes`: where USDT0 can go, with the token and bridge contract a transfer uses. */
 export interface Usdt0RoutesData {
   /** Always `public`: USDT0 exists on Stellar mainnet only. */
   network: string;
   /** True for a prod (mainnet) key; a dev (testnet) key gets `false` and no routes. */
   available: boolean;
   token: Usdt0TokenData;
-  /** The LayerZero OFT contract the transaction calls (`send`). */
+  /** The bridge contract the transaction calls (`send`). */
   oft: string;
-  /** Stellar mainnet's LayerZero endpoint id. */
+  /** Stellar mainnet's bridge endpoint id. */
   eid: number;
   /** The destination networks, Ethereum first and then by name. */
   routes: Usdt0RouteData[];

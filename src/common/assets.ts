@@ -2,13 +2,13 @@
  * A typed, extensible catalog of Stellar assets.
  *
  * Instead of hunting down an asset's issuer (or pasting the wrong one), use the
- * built-in catalog — `Assets.USDC`, `Assets.EURC`, `Assets.XLM` — which carries
+ * built-in catalog (`Assets.USDC`, `Assets.EURC`, `Assets.XLM`), which carries
  * the verified issuer for you. Need something else? `defineAsset(...)` makes a
  * typed asset you can reuse. And a plain code string still works everywhere.
  *
  * ⚠️ Issuers are network-specific. The {@link Assets} catalog targets **mainnet**;
  * {@link TestnetAssets} carries the testnet issuers. Bare code strings (e.g.
- * `'USDC'`) are treated as *code only* (no issuer) for backwards compatibility —
+ * `'USDC'`) are treated as *code only* (no issuer) for backwards compatibility,
  * use the catalog object or `defineAsset` when you want the issuer filled in.
  */
 
@@ -115,7 +115,7 @@ export function defineAsset(def: AssetDefinition): AssetDefinition {
 /**
  * Normalize an {@link AssetRef} into `{ code, issuer, contract }`.
  *
- * - A bare string is treated as *code only* (`issuer: null`) — pass a catalog
+ * - A bare string is treated as *code only* (`issuer: null`): pass a catalog
  *   object or `defineAsset(...)` result when you want the issuer included.
  * - The native asset normalizes to `{ code: 'XLM', issuer: null }`.
  */

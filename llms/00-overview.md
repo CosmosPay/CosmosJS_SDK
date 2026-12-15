@@ -1,14 +1,14 @@
 # Overview
 
 `@cosmosapp/pay_sdk` is the object-oriented JavaScript/TypeScript SDK for the
-**Cosmos Pay** Payments API — Stellar **SEP-7 payment intents**, **webhooks**,
+**Cosmos Pay** Payments API, Stellar **SEP-7 payment intents**, **webhooks**,
 **products**, **customers** and **analytics**.
 
 ## Two entry points
 
 | Import | Runs in | Purpose |
 | ------ | ------- | ------- |
-| `@cosmosapp/pay_sdk` | server (Node ≥ 18) | Create & manage intents, webhooks, products, customers, analytics — anything that needs your secret API key. |
+| `@cosmosapp/pay_sdk` | server (Node ≥ 18) | Create & manage intents, webhooks, products, customers, analytics: anything that needs your secret API key. |
 | `@cosmosapp/pay_sdk/web` | browser | *Complete* an intent: auto-detect the user's Stellar wallet (Freighter, xBull, Rabet, LOBSTR, Albedo), build the transaction, sign and submit. Provider-agnostic. |
 
 ## Mental model
@@ -24,14 +24,14 @@ A payment has two halves:
 
 ## Design
 
-- **Atomic** — one `Client`; one manager per resource (`client.paymentIntents`,
+- **Atomic**: one `Client`; one manager per resource (`client.paymentIntents`,
   `client.webhooks`, `client.products`, `client.customers`, `client.analytics`,
   `client.health`).
-- **Self-acting structures** — returned objects act on themselves:
+- **Self-acting structures**: returned objects act on themselves:
   `intent.validate()`, `endpoint.rotateSecret()`, `product.deactivate()`.
-- **Zero runtime dependencies** — native `fetch` + `node:crypto`. The Stellar SDK
+- **Zero runtime dependencies**: native `fetch` + `node:crypto`. The Stellar SDK
   is an *optional* peer dep, only needed by the browser web client.
-- **Fully typed** — works in both CJS and ESM.
+- **Fully typed**: works in both CJS and ESM.
 
 ## Key facts for correct integration
 

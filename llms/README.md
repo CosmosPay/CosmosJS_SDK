@@ -1,19 +1,19 @@
-# `llms/` — AI-readable docs for `@cosmosapp/pay_sdk`
+# `llms/`: AI-readable docs for `@cosmosapp/pay_sdk`
 
 This is an **isolated, atomic** documentation set designed to make integrating the
-SDK much easier — both for developers and for the AI assistants they use (Cursor,
+SDK much easier, both for developers and for the AI assistants they use (Cursor,
 Copilot, Claude, ChatGPT, …). It is **not** part of the library's source code; it
 ships alongside it purely as reference material.
 
 ## What's here
 
-- **[`llms.txt`](./llms.txt)** — a concise, link-first index following the
+- **[`llms.txt`](./llms.txt)**: a concise, link-first index following the
   [llmstxt.org](https://llmstxt.org) convention. Point your AI tool at this first.
 - **`00…17-*.md`**: atomic, self-contained topic files (overview, installation,
   payment intents, web client, webhooks, products/customers, analytics, assets,
   errors, configuration, types, recipes, swaps, private payments, USDT0). Read
   only the ones a task needs.
-- **[`llms-full.txt`](./llms-full.txt)** — every topic file concatenated into one
+- **[`llms-full.txt`](./llms-full.txt)**: every topic file concatenated into one
   document, for tools that prefer a single-file ingest. Generated from the `.md`
   files (do not edit by hand).
 

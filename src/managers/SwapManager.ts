@@ -52,9 +52,9 @@ function isChainSwapData(data: SwapData | ChainSwapData): data is ChainSwapData 
 }
 
 /**
- * Same-chain swaps — `client.swaps`. No `chain` (or `'stellar'`) is a Stellar
+ * Same-chain swaps, `client.swaps`. No `chain` (or `'stellar'`) is a Stellar
  * path payment and yields a {@link Swap}, exactly as before; `'solana'` goes
- * through Jupiter and `'monad'` through Kuru Flow and yields a {@link ChainSwap}.
+ * through Solana's market and `'monad'` through Monad's market and yields a {@link ChainSwap}.
  * Swaps between chains are `client.crossChainSwaps`.
  *
  * @example

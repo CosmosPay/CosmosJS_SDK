@@ -10,7 +10,7 @@ import { Base } from '@/structures/Base';
 import type { ChainSwapSubmitOutcome } from '@/managers/SwapManager';
 
 /**
- * A same-chain swap on Solana (built by Jupiter) or Monad (built by Kuru Flow),
+ * A same-chain swap on Solana or Monad,
  * from `client.swaps` with `chain: 'solana' | 'monad'`.
  *
  * Non-custodial like a Stellar {@link Swap}: sign {@link transaction} in the

@@ -1,5 +1,5 @@
 /**
- * Rabet — https://rabet.io
+ * Rabet: https://rabet.io
  *
  * MetaMask-style injected provider at `window.rabet`. `connect()` returns the
  * public key; `sign(xdr, network)` returns the signed XDR. Rabet uses the

@@ -16,7 +16,7 @@ const endpoint = await client.webhooks.create({
     WebhookEventType.PaymentIntentFailed,
   ], // omit/empty → receive ALL events
 });
-console.log(endpoint.secret); // whsec_… — returned ONCE, store it now!
+console.log(endpoint.secret); // whsec_…, returned ONCE, store it now!
 
 await endpoint.disable();        // pause
 await endpoint.enable();         // resume
@@ -34,7 +34,7 @@ Manager forms exist too: `client.webhooks.list()`, `.fetch(id)`,
 `.update(id, {...})`, `.delete(id)`, `.rotateSecret(id)`, `.ping(id)`,
 `.fetchDeliveries(id, {...})`, `.redeliver(id, deliveryId)`.
 
-## Receive events — `client.webhooks.on(...)`
+## Receive events: `client.webhooks.on(...)`
 
 Subscribe with the raw type, the camelCase alias, or `event` for all:
 
@@ -97,7 +97,7 @@ Bad signatures throw `WebhookSignatureError`.
 
 ```ts
 interface WebhookEvent {
-  id: string;        // stable — use for idempotency
+  id: string;        // stable: use for idempotency
   type: WebhookEventType;
   createdAt: string;
   data: PaymentIntentData;

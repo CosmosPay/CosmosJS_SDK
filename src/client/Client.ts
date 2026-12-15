@@ -27,7 +27,7 @@ import { resolveShared, shared, type SharedConfig } from '@/util/shared';
 /**
  * Options accepted by the {@link Client} constructor.
  *
- * In practice the only value you provide is `apiKey` — everything else (the
+ * In practice the only value you provide is `apiKey`: everything else (the
  * gateway URL, version and other infrastructure details) is pre-filled from the
  * {@link Client.shared} defaults that Cosmos Pay maintains for you.
  */
@@ -47,7 +47,7 @@ export interface ClientOptions {
 
   /** Per-request timeout in milliseconds (default 30000). */
   timeout?: number;
-  /** Retries for transient failures — network errors, 429 and 5xx (default 2). */
+  /** Retries for transient failures, network errors, 429 and 5xx (default 2). */
   retries?: number;
   /** Extra headers merged into every request. */
   headers?: Record<string, string>;
@@ -107,13 +107,13 @@ export interface Client {
 }
 
 /**
- * The main entry point of the SDK — a single, atomic client that exposes every
- * resource through its own manager — an atomic, single-client design.
+ * The main entry point of the SDK: a single, atomic client that exposes every
+ * resource through its own manager.
  *
  * @example
  * import { Client } from '@cosmosapp/pay_sdk';
  *
- * // The user only provides their API key — the gateway is handled for them.
+ * // The user only provides their API key: the gateway is handled for them.
  * const client = new Client({ apiKey: process.env.COSMOS_PAY_API_KEY });
  *
  * const intent = await client.paymentIntents.createPay({ destination: 'G...', amount: '10' });
@@ -139,7 +139,7 @@ export class Client extends EventEmitter {
   /** The underlying HTTP layer. Shared by every manager. */
   public readonly rest: REST;
 
-  /** Stellar payment intents — create/list/fetch/update/delete/validate. */
+  /** Stellar payment intents, create/list/fetch/update/delete/validate. */
   public readonly paymentIntents: PaymentIntentManager;
   /** Webhook endpoints, delivery audit trail, and the event listener. */
   public readonly webhooks: WebhookManager;
@@ -147,11 +147,11 @@ export class Client extends EventEmitter {
   public readonly products: ProductManager;
   /** Checkout sessions: one purchase, every way to pay it, one webhook. */
   public readonly checkoutSessions: CheckoutSessionManager;
-  /** Same-chain swaps: the Stellar DEX, Jupiter on Solana, Kuru Flow on Monad. */
+  /** Same-chain swaps: the Stellar DEX, Solana's market, Monad's market. */
   public readonly swaps: SwapManager;
-  /** Swaps between Stellar, Solana and Monad, settled by NEAR Intents. */
+  /** Swaps between any two of about 35 networks, settled through a deposit address made for the swap. */
   public readonly crossChainSwaps: CrossChainSwapManager;
-  /** USDT0 from Stellar to EVM networks through LayerZero (mainnet only). */
+  /** USDT0 from Stellar to EVM networks through the USDT0 bridge (mainnet only). */
   public readonly usdt0: Usdt0Manager;
   /** Private payments: amounts hidden on-chain (Stellar testnet only for now). */
   public readonly privatePayments: PrivatePaymentManager;
@@ -177,7 +177,7 @@ export class Client extends EventEmitter {
   public readonly assets: AssetManager;
   /** Plugins this deployment serves: install, query, command. */
   public readonly plugins: PluginManager;
-  /** DeFindex vaults (when the deployment enables the native plugin). */
+  /** Yield vaults (when the deployment enables the native plugin). */
   public readonly defindex: DefindexManager;
   /** The shared public API key an open-source wallet embeds. */
   public readonly publicKey: PublicKeyManager;

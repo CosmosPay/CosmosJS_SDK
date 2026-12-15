@@ -42,11 +42,11 @@ function recordTokenHeader(recordToken: string | undefined): { headers?: Record<
 /**
  * USDT0 from Stellar to EVM networks: `client.usdt0`.
  *
- * USDT0 is Tether's omnichain USDT. From Stellar it travels through LayerZero's
- * OFT: Ethereum receives native USDT, every other network receives USDT0, and
+ * USDT0 is Tether's omnichain USDT. From Stellar it travels through the USDT0
+ * bridge: Ethereum receives native USDT, every other network receives USDT0, and
  * every route takes an EVM recipient. Signing works like a swap: the API builds
  * the transaction, the holder signs it, and {@link submit} relays the signed XDR.
- * The holder pays LayerZero's fee and the network fee in XLM. Mainnet only: a
+ * The holder pays the bridge's fee and the network fee in XLM. Mainnet only: a
  * `dev` key gets `available: false` from {@link routes}, and `400
  * network_unsupported` from {@link quote} and {@link create}.
  *
@@ -62,14 +62,14 @@ function recordTokenHeader(recordToken: string | undefined): { headers?: Record<
 export class Usdt0Manager extends BaseManager<Usdt0Transfer> {
   private readonly route = '/usdt0';
 
-  /** The networks USDT0 can be sent to from Stellar, with the token and OFT a transfer uses. */
+  /** The networks USDT0 can be sent to from Stellar, with the token and bridge contract a transfer uses. */
   public routes(): Promise<Usdt0RoutesData> {
     return this.rest.get<Usdt0RoutesData>(`${this.route}/routes`);
   }
 
   /**
-   * Price a transfer: what is sent and arrives, the dust, LayerZero's fee and the
-   * OFT's limits. Persists nothing.
+   * Price a transfer: what is sent and arrives, the dust, the bridge's fee and the
+   * the bridge's limits. Persists nothing.
    */
   public quote(options: QuoteUsdt0Options): Promise<Usdt0QuoteData> {
     return this.rest.post<Usdt0QuoteData>(`${this.route}/quote`, { body: options });
@@ -100,7 +100,7 @@ export class Usdt0Manager extends BaseManager<Usdt0Transfer> {
 
   /**
    * Get one transfer. While PENDING or SUBMITTED the API refreshes it from the
-   * Stellar ledger and LayerZero Scan (at most every 15 seconds).
+   * Stellar ledger and the bridge's explorer (at most every 15 seconds).
    */
   public async fetch(id: string, options: Usdt0RecordTokenOptions = {}): Promise<Usdt0Transfer> {
     const data = await this.rest.get<Usdt0TransferData>(

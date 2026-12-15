@@ -1,5 +1,5 @@
 /**
- * xBull — https://xbull.app
+ * xBull: https://xbull.app
  *
  * Uses the extension-injected `window.xBullSDK` when present. You can also inject
  * a compatible SDK instance (e.g. one obtained from

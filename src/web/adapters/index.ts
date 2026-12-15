@@ -26,7 +26,7 @@ export { CosmosWalletAdapter } from '@/web/adapters/CosmosWalletAdapter';
 /**
  * Optional wallet libraries to enable wallets that have no auto-detectable
  * global (LOBSTR, Albedo) or to use a non-extension transport (xBull web-app
- * bridge). Everything here is optional — extension wallets need nothing.
+ * bridge). Everything here is optional, extension wallets need nothing.
  */
 export interface InjectedWallets {
   /** An `@stellar/freighter-api` module (otherwise `window.freighterApi`). */
@@ -60,7 +60,7 @@ export function defaultAdapters(injected: InjectedWallets = {}): WalletAdapter[]
     // Appended LAST on purpose. Auto-detection takes the first available adapter,
     // so putting the first-party wallet at the front would silently move an
     // existing integration off Freighter the day a user installs Cosmos Pay Wallet.
-    // A dapp that wants it preferred says so — `pay({ wallet: Wallets.COSMOS })`,
+    // A dapp that wants it preferred says so, `pay({ wallet: Wallets.COSMOS })`,
     // or `registry.register(adapter, true)`.
     new CosmosWalletAdapter(injected.cosmos ?? {}),
   ];

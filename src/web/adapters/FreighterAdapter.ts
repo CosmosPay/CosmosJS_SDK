@@ -1,5 +1,5 @@
 /**
- * Freighter — https://www.freighter.app
+ * Freighter: https://www.freighter.app
  *
  * Talks to the extension's injected `window.freighterApi` directly (so the
  * `@stellar/freighter-api` npm package is *not* required), and also accepts that

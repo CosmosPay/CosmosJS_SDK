@@ -30,14 +30,14 @@ The SDK ships **two entry points** for the two halves of a payment:
 
 | Import | Where it runs | What it does |
 | ------ | ------------- | ------------ |
-| `@cosmosapp/pay_sdk` | **server** (Node ≥ 18) | Create & manage SEP-7 payment intents, webhooks, products, customers, analytics — everything that needs your secret API key. |
-| `@cosmosapp/pay_sdk/web` | **browser** | *Complete* an intent: auto-detect the user's Stellar wallet (Freighter, xBull, Rabet, LOBSTR, Albedo…), adapt the response into a transaction, request a signature and submit — **provider-agnostic, no provider argument**. |
+| `@cosmosapp/pay_sdk` | **server** (Node ≥ 18) | Create & manage SEP-7 payment intents, webhooks, products, customers, analytics, everything that needs your secret API key. |
+| `@cosmosapp/pay_sdk/web` | **browser** | *Complete* an intent: auto-detect the user's Stellar wallet (Freighter, xBull, Rabet, LOBSTR, Albedo…), adapt the response into a transaction, request a signature and submit, **provider-agnostic, no provider argument**. |
 
 ```ts
 // ── server ──────────────────────────────────────────────────────────
 import { Client } from '@cosmosapp/pay_sdk';
 
-// You only bring your API key — the gateway URL and other internals are pre-configured for you.
+// You only bring your API key, the gateway URL and other internals are pre-configured for you.
 const client = new Client({ apiKey: process.env.COSMOS_PAY_API_KEY });
 
 const intent = await client.paymentIntents.createPay({ destination: 'G...', amount: '10' });
@@ -55,25 +55,25 @@ console.log(`Paid via ${wallet} from ${account}: ${txHash}`);
 ```
 
 > **Runnable examples** for every feature live in [`examples/`](./examples)
-> (one file per area — payment intents, web client, webhooks, products, customers,
+> (one file per area, payment intents, web client, webhooks, products, customers,
 > analytics, errors, …). See [`examples/README.md`](./examples/README.md).
 >
 > **Using an AI assistant?** Atomic, AI-readable docs live in the isolated
 > [`llms/`](./llms) folder ([`llms.txt`](./llms/llms.txt) index + per-topic files +
-> a combined [`llms-full.txt`](./llms/llms-full.txt)) — point your tool at them to
+> a combined [`llms-full.txt`](./llms/llms-full.txt)), point your tool at them to
 > make integrating the SDK much easier. After install they're at
 > `node_modules/@cosmosapp/pay_sdk/llms/`.
 
 ## Features
 
-- **TypeScript & JavaScript** — full typings, works in both **CJS** and **ESM**.
-- **Zero runtime dependencies** — native `fetch` + `node:crypto`, nothing else.
-- **Atomic API** — one client, one manager per resource: `client.paymentIntents`, `client.webhooks`, …
-- **Self-acting structures** — `intent.validate()`, `endpoint.rotateSecret()`, `product.deactivate()`.
+- **TypeScript & JavaScript**: full typings, works in both **CJS** and **ESM**.
+- **Zero runtime dependencies**: native `fetch` + `node:crypto`, nothing else.
+- **Atomic API**: one client, one manager per resource: `client.paymentIntents`, `client.webhooks`, …
+- **Self-acting structures**: `intent.validate()`, `endpoint.rotateSecret()`, `product.deactivate()`.
 - **Built-in webhook signature verification** + ready-made `http` / Express handlers.
-- **Resilient by default** — automatic retries, timeouts and structured errors.
-- **Browser web client** — auto-detects Freighter, xBull, Rabet, LOBSTR & Albedo, builds the
-  transaction from the SEP-7 response and signs it. Agnostic — you never pass a provider.
+- **Resilient by default**: automatic retries, timeouts and structured errors.
+- **Browser web client**: auto-detects Freighter, xBull, Rabet, LOBSTR & Albedo, builds the
+  transaction from the SEP-7 response and signs it. Agnostic, you never pass a provider.
 
 ## Table of contents
 
@@ -114,8 +114,8 @@ Requires **Node.js ≥ 18** (for the global `fetch`). On older runtimes pass a `
 
 ## Authentication
 
-**You only need your API key.** Everything else — the gateway URL, the API version, and other
-infrastructure details — is part of the SDK's **shared configuration**, maintained by Cosmos Pay
+**You only need your API key.** Everything else, the gateway URL, the API version, and other
+infrastructure details, is part of the SDK's **shared configuration**, maintained by Cosmos Pay
 and filled in for you.
 
 ```ts
@@ -125,12 +125,12 @@ const client = new Client({
 ```
 
 The **network** (testnet vs mainnet) is determined by the API key type
-(`dv_` → testnet, `prod_` → mainnet) — you don't configure it.
+(`dv_` → testnet, `prod_` → mainnet), you don't configure it.
 
 <details>
 <summary><b>Shared configuration (advanced)</b></summary>
 
-The internal defaults live in `Client.shared` and can be overridden globally (once, at startup) —
+The internal defaults live in `Client.shared` and can be overridden globally (once, at startup), 
 useful for self-hosting or pointing at a staging gateway:
 
 ```ts
@@ -153,7 +153,7 @@ const client = new Client({
 });
 ```
 
-These overrides (`baseURL`, `version`, `gatewaySecret`, `consumerUsername`) are all optional — a
+These overrides (`baseURL`, `version`, `gatewaySecret`, `consumerUsername`) are all optional: a
 normal integration never sets them.
 
 </details>
@@ -197,12 +197,12 @@ if (outcome.valid) console.log('Settled!', outcome.status);
 | `client.webhooks`        | Webhook endpoints + deliveries    | `create` · `list` · `fetch` · `rotateSecret` · `ping` · `on(...)` · `process` |
 | `client.products`        | Products / prices                 | `create` · `list` · `fetch` · `update` · `delete` |
 | `client.customers`       | Customers and their wallets       | `create` · `list` · `fetch` · `update` · `delete` · `addWallet` · `removeWallet` |
-| `client.swaps`           | Same-chain swaps (Stellar DEX, Jupiter, Kuru Flow) | `quote` · `create` · `fetch` · `list` · `submit` |
-| `client.crossChainSwaps` | Swaps between chains (NEAR Intents) | `assets` · `quote` · `create` · `fetch` · `list` · `reportDeposit` |
-| `client.usdt0`           | USDT0 from Stellar to EVM networks (LayerZero, mainnet only) | `routes` · `quote` · `create` · `list` · `fetch` · `submit` |
+| `client.swaps`           | Same-chain swaps (Stellar DEX, Solana's market, Monad's market) | `quote` · `create` · `fetch` · `list` · `submit` |
+| `client.crossChainSwaps` | Swaps between about 35 networks | `assets` · `quote` · `create` · `fetch` · `list` · `reportDeposit` |
+| `client.usdt0`           | USDT0 from Stellar to EVM networks (mainnet only) | `routes` · `quote` · `create` · `list` · `fetch` · `submit` |
 | `client.privatePayments` | Private payments, amounts hidden on-chain (Stellar Testnet for now) | `create` · `list` · `fetch` · `config` |
 | `client.plugins`         | Plugins the deployment serves     | `list` · `fetch` · `install` · `uninstall` · `query` · `command` |
-| `client.defindex`        | DeFindex vaults (native plugin)   | `vaults` · `vault` · `balance` · `deposit` · `withdraw` · `submit` |
+| `client.defindex`        | Yield vaults on Stellar (native plugin)   | `vaults` · `vault` · `balance` · `deposit` · `withdraw` · `submit` |
 | `client.publicKey`       | The shared public API key         | `fetch` |
 | `client.analytics`       | Read-only metrics & logs          | `summary` · `series` · `balances` · `apiLogs` · `webhookLogs` |
 | `client.health`          | Liveness / readiness probes       | `liveness` · `readiness` |
@@ -212,11 +212,11 @@ if (outcome.valid) console.log('Settled!', outcome.status);
 The server SDK *creates* intents. The **web client** *completes* them in the user's browser.
 
 Stellar browser wallets (Freighter, xBull, Rabet, LOBSTR, Albedo…) **don't ingest SEP-7
-`web+stellar:` URIs from a dapp** — each exposes its own JS API. The web client bridges that gap: it
+`web+stellar:` URIs from a dapp**, each exposes its own JS API. The web client bridges that gap: it
 **auto-detects** whichever wallet the user has, **adapts** the Cosmos Pay response into a concrete
 Stellar transaction (building the payment for `pay` intents, reusing the XDR for `tx` intents), asks
 the wallet to **sign**, and **submits** to Horizon (or POSTs to the SEP-7 `callback`). You never
-*have to* pass a provider — it's fully agnostic — but you **can** pin one when you want (see
+*have to* pass a provider, it's fully agnostic, but you **can** pin one when you want (see
 [Inspecting & choosing wallets](#inspecting--choosing-wallets)).
 
 ```bash
@@ -227,7 +227,7 @@ npm install @cosmosapp/pay_sdk @stellar/stellar-sdk
 ### The typical flow
 
 1. **Server** creates the intent (with your secret key) and sends the payload to your frontend.
-2. **Browser** completes it — one call:
+2. **Browser** completes it, one call:
 
 ```ts
 import { WebClient } from '@cosmosapp/pay_sdk/web';
@@ -261,15 +261,15 @@ Enabled by **passing their library** (no reliable global to sniff):
 
 | Wallet | id | How to enable |
 | ------ | -- | ------------- |
-| **Albedo** | `albedo` | `new WebClient({ albedo })` — `import albedo from '@albedo-link/intent'` |
-| **LOBSTR** | `lobstr` | `new WebClient({ lobstr })` — `import * as lobstr from '@lobstrco/signer-extension-api'` |
+| **Albedo** | `albedo` | `new WebClient({ albedo })`, `import albedo from '@albedo-link/intent'` |
+| **LOBSTR** | `lobstr` | `new WebClient({ lobstr })`, `import * as lobstr from '@lobstrco/signer-extension-api'` |
 
 Bring **any other** wallet (WalletConnect, Ledger, a custom signer) by implementing the small
-`WalletAdapter` interface and registering it — see [Custom wallets](#custom-wallets).
+`WalletAdapter` interface and registering it, see [Custom wallets](#custom-wallets).
 
 ### Inspecting & choosing wallets
 
-Detection is automatic by default, **but the provider can also be defined** — per call, or as the
+Detection is automatic by default, **but the provider can also be defined**, per call, or as the
 client's preferred order:
 
 ```ts
@@ -291,7 +291,7 @@ const pinned = new WebClient({ preferredWallets: [Wallets.XBULL, Wallets.FREIGHT
 ### `tx` vs `pay` intents
 
 - **`pay` intent** (no source): the client builds a payment transaction from the **connected account**
-  as source — loading its sequence from Horizon, adding the payment op + memo, fee and timebounds.
+  as source, loading its sequence from Horizon, adding the payment op + memo, fee and timebounds.
   For an open-amount intent (e.g. a donation) pass the amount: `webClient.pay(intent, { amount: '5' })`.
 - **`tx` intent** (source known, XDR present): the client signs the **returned XDR** as-is. If the
   connected wallet isn't the intent's `source`, it throws a clear error so you can prompt an account
@@ -336,10 +336,10 @@ const webClient = new WebClient();
 webClient.registerWallet(myWallet, /* prepend (win auto-detection) */ true);
 ```
 
-### Talking to the API directly (optional — trusted environments only)
+### Talking to the API directly (optional: trusted environments only)
 
-The web client can **also call the Cosmos Pay API directly** — creating and validating intents from
-the browser — by passing an `apiKey`. This is handy for prototypes, internal tools and other
+The web client can **also call the Cosmos Pay API directly**, creating and validating intents from
+the browser, by passing an `apiKey`. This is handy for prototypes, internal tools and other
 **trusted environments**.
 
 > **Not recommended for public/production frontends.** Doing this ships your API key to the
@@ -407,7 +407,7 @@ const tx = await client.paymentIntents.createTx({
 });
 console.log(tx.xdr, tx.uri, tx.qr);
 
-// pay intent (no source) — pick the issuer catalog that matches the API key
+// pay intent (no source), pick the issuer catalog that matches the API key
 import { Assets, TestnetAssets } from '@cosmosapp/pay_sdk';
 const usdc = process.env.COSMOS_PAY_API_KEY?.startsWith('prod_')
   ? Assets.USDC
@@ -476,16 +476,16 @@ it expired still completes it: the money reached you.
 ## Typed assets, wallets & addresses
 
 So you never paste the wrong issuer or a magic string, the SDK ships small **typed, extensible
-catalogs** — and a plain string still works everywhere. These are exported from **both** entry points
+catalogs**, and a plain string still works everywhere. These are exported from **both** entry points
 (`@cosmosapp/pay_sdk` and `@cosmosapp/pay_sdk/web`).
 
-**Assets** — common assets with their **verified issuers** baked in (no contract/issuer hunting):
+**Assets**: common assets with their **verified issuers** baked in (no contract/issuer hunting):
 
 ```ts
 import { Assets, defineAsset, TestnetAssets } from '@cosmosapp/pay_sdk';
 
 Assets.XLM;   // native lumens
-Assets.USDC;  // { code: 'USDC', issuer: 'GA5Z…' }  (Circle, mainnet — verified)
+Assets.USDC;  // { code: 'USDC', issuer: 'GA5Z…' }  (Circle, mainnet, verified)
 Assets.EURC;  // { code: 'EURC', issuer: 'GDHU…' }
 
 // Need another asset? Define it once (issuer/contract are validated):
@@ -501,7 +501,7 @@ await client.paymentIntents.createPay({ destination: 'G...', amount: '5', assetC
 
 > **Note:** Issuers are network-specific. `Assets.*` targets **mainnet**; use `TestnetAssets.*` for testnet.
 
-**Wallets** — typed ids instead of magic strings:
+**Wallets**: typed ids instead of magic strings:
 
 ```ts
 import { WebClient, Wallets } from '@cosmosapp/pay_sdk/web';
@@ -510,7 +510,7 @@ const webClient = new WebClient({ preferredWallets: [Wallets.XBULL, Wallets.FREI
 await webClient.pay(intent, { wallet: Wallets.FREIGHTER }); // pin a provider for one call
 ```
 
-**Addresses** — name the accounts you use a lot and reference them by name; values are validated, and
+**Addresses**: name the accounts you use a lot and reference them by name; values are validated, and
 anything unknown passes through unchanged (so raw `G…`, muxed `M…` and federation addresses keep
 working):
 
@@ -529,10 +529,10 @@ isStellarAddress('GC...'); // true
 
 Two managers, split by whether the swap leaves its chain.
 
-**Same chain — `client.swaps`.** No `chain` (or `'stellar'`) is a Stellar path
+**Same chain, `client.swaps`.** No `chain` (or `'stellar'`) is a Stellar path
 payment and yields a `Swap`, exactly as before. `chain: 'solana'` goes through
-Jupiter and `chain: 'monad'` through Kuru Flow — aggregators that route across
-every liquidity source on their chain — and yields a `ChainSwap`. Both are
+Solana's market and `chain: 'monad'` through Monad's market, which route across
+every liquidity source on their chain, and yields a `ChainSwap`. Both are
 non-custodial: the wallet signs, the server checks it is the transaction it
 built, then broadcasts it. Solana and Monad are mainnet only (a `dev` key gets
 `400 network_unsupported`).
@@ -544,14 +544,14 @@ const swap = await client.swaps.create({
 });
 await swap.submit({ signedXdr });
 
-// Solana (Jupiter): sign `transaction.data` (base64 VersionedTransaction)
+// Solana: sign `transaction.data` (base64 VersionedTransaction)
 const sol = await client.swaps.create({
   chain: 'solana', amount: '0.1', sourceAssetCode: 'SOL',
   destAssetCode: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', source: solanaWallet,
 });
 await sol.submit({ signedTransaction });
 
-// Monad (Kuru Flow): sign `transaction` ({ to, data, value, chainId }) as EIP-1559.
+// Monad: sign `transaction` ({ to, data, value, chainId }) as EIP-1559.
 // Selling an ERC-20 with a short allowance: send `approval` first.
 const mon = await client.swaps.create({ chain: 'monad', amount: '10', sourceAssetCode: 'MON',
   destAssetCode: '0x754704bc059f8c67012fed69bc8a327a5aafb603', source: evmWallet });
@@ -562,13 +562,16 @@ if (mon.approval) await wallet.sendTransaction(mon.approval);
 const page = await client.swaps.list({ chain: 'solana' }); // ChainSwap[]
 ```
 
-The commission is the organization plan's, enforced by the server — never a
+The commission is the organization plan's, enforced by the server, never a
 parameter. On Stellar it comes out of the input; on Solana and Monad, out of the
 output (`fee.asset` in the quote says which).
 
-**Between chains — `client.crossChainSwaps`.** Stellar ⇄ Solana ⇄ Monad, settled
-by NEAR Intents. You get a deposit address (and, on Stellar, a memo to attach as
-a MEMO_TEXT); NEAR Intents pays the recipient on the other chain or refunds.
+**Between networks, `client.crossChainSwaps`.** A swap goes between any two of
+about 35 networks (Stellar, Solana, Monad, Ethereum, Bitcoin and many more),
+settled through a deposit address made for the swap. You get that deposit address
+(and, on Stellar, a memo to attach as a MEMO_TEXT); the swap pays the recipient on
+the other network or refunds. Quoting works with a test key; opening a swap needs
+a production key.
 
 ```ts
 const assets = await client.crossChainSwaps.assets();
@@ -577,22 +580,22 @@ const x = await client.crossChainSwaps.create({
   destinationChain: 'solana', destinationAsset: 'USDC',
   recipient: solanaWallet, refundTo: stellarWallet,
 });
-// pay x.amountIn to x.depositAddress (memo x.depositMemo) — or open x.depositUri / x.qr
+// pay x.amountIn to x.depositAddress (memo x.depositMemo), or open x.depositUri / x.qr
 await x.reportDeposit(txHash); // optional: starts it without waiting for the indexer
 await x.fetch();               // x.status: AWAITING_DEPOSIT → … → SUCCEEDED | REFUNDED | FAILED
 ```
 
-Keep `x.quoteSignature`: it is NEAR Intents' signature over the quote, what
+Keep `x.quoteSignature`: it is the route's signature over the quote, which
 settles a dispute. Webhooks: `SWAP_*` for both same-chain managers,
-`CROSS_CHAIN_SWAP_*` here — `client.webhooks.on('crossChainSwapSucceeded', …)`.
+`CROSS_CHAIN_SWAP_*` here (`client.webhooks.on('crossChainSwapSucceeded', …)`).
 
 ## USDT0 (Stellar to EVM networks)
 
 `client.usdt0` sends USDT0, Tether's omnichain USDT, from Stellar to an EVM network
-through LayerZero's OFT: Ethereum (`eth`) receives native USDT, every other network
+through the USDT0 bridge: Ethereum (`eth`) receives native USDT, every other network
 receives USDT0. Signing works like a swap: the API builds the one Soroban
 transaction, the account that holds the USDT0 signs it, and `submit` relays the
-signed XDR. The holder pays LayerZero's fee and the network fee in XLM. Mainnet
+signed XDR. The holder pays the bridge's fee and the network fee in XLM. Mainnet
 only: a `dev` key gets `available: false` from `routes()` and
 `400 network_unsupported` from `quote()` and `create()`.
 
@@ -610,7 +613,7 @@ await transfer.fetch(); // PENDING -> SUBMITTED -> DELIVERED (about 27 minutes),
 const page = await client.usdt0.list({ status: 'DELIVERED' }); // Usdt0Transfer[]
 ```
 
-The OFT carries 6 decimals, so a 7th decimal of `amount` is `dust` that stays in the
+The bridge carries 6 decimals, so a 7th decimal of `amount` is `dust` that stays in the
 account. See [`llms/17-usdt0.md`](./llms/17-usdt0.md) for the fees, the shared public
 key's `publicToken` and every field.
 
@@ -640,12 +643,12 @@ expiry and every field.
 ## Webhooks
 
 ```ts
-// register an endpoint — the secret is returned ONCE
+// register an endpoint: the secret is returned ONCE
 const endpoint = await client.webhooks.create({
   url: 'https://me.example.com/hooks/cosmos',
   eventTypes: ['PAYMENT_INTENT_SUCCEEDED', 'PAYMENT_INTENT_FAILED'],
 });
-console.log(endpoint.secret); // whsec_... — store it now!
+console.log(endpoint.secret); // whsec_..., store it now!
 
 // manage it
 await endpoint.disable();
@@ -661,7 +664,7 @@ for (const d of deliveries.items) await d.redeliver();
 await endpoint.delete();
 ```
 
-### Receiving events — `client.webhooks.on(...)`
+### Receiving events: `client.webhooks.on(...)`
 
 Subscribe to events with the atomic event API. You can listen with the raw type, its camelCase alias, or
 `event` for everything:
@@ -740,7 +743,7 @@ const event = Webhooks.constructEvent(
 
 ```ts
 const product = await client.products.create({
-  name: 'Pro plan — monthly',
+  name: 'Pro plan, monthly',
   amount: '49.00',
   assetCode: 'USDC',
   kind: 'recurring',
@@ -804,14 +807,14 @@ client.on('rateLimited', ({ url }) => {});
 
 ```ts
 new Client({
-  apiKey: 'prod_xxx',            // required — the only thing you normally set
+  apiKey: 'prod_xxx',            // required: the only thing you normally set
   webhookSecret: 'whsec_...',    // default secret for the webhook listener
   timeout: 30_000,               // ms
   retries: 2,
   headers: { 'X-Trace': 'abc' }, // extra headers on every request
   fetch: customFetch,            // custom fetch implementation
 
-  // Advanced / internal — pre-filled from Client.shared, rarely overridden:
+  // Advanced / internal, pre-filled from Client.shared, rarely overridden:
   baseURL: 'https://api.cosmospay.lat/cosmos-api', // gateway URL (default)
   version: 'v1',                 // route prefix
   gatewaySecret: '...',          // direct access (X-Gateway-Secret)
@@ -835,7 +838,7 @@ import {
 
 ## Running the tests locally
 
-The test suite runs **entirely offline** with the built-in Node test runner (`node:test`) — no network,
+The test suite runs **entirely offline** with the built-in Node test runner (`node:test`), no network,
 no API key and no extra dependencies. Every HTTP call is served by an injected fake `fetch`, and the
 webhook tests sign payloads with real `node:crypto`.
 
@@ -877,10 +880,10 @@ publishes only when it's new. Unchanged version → the job skips cleanly (no fa
 
 ### One-time setup (the GitHub environment variable)
 
-1. **Create an npm automation token** — npm → _Access Tokens_ → _Generate New Token_ → **Automation**
+1. **Create an npm automation token**: npm → _Access Tokens_ → _Generate New Token_ → **Automation**
    (or a _Granular_ token with publish rights for `@cosmosapp/pay_sdk`). The token's account must be a
    member of the **`@cosmosapp`** npm organization.
-2. **Add it to GitHub** — repo → _Settings_ → _Secrets and variables_ → _Actions_ →
+2. **Add it to GitHub**: repo → _Settings_ → _Secrets and variables_ → _Actions_ →
    **New repository secret**, named exactly:
 
    ```
@@ -888,14 +891,14 @@ publishes only when it's new. Unchanged version → the job skips cleanly (no fa
    ```
 
    The `release.yml` job reads it as `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}`.
-   It's scoped to a `release` [Environment](https://docs.github.com/actions/deployments/managing-environments-for-deployment) —
+   It's scoped to a `release` [Environment](https://docs.github.com/actions/deployments/managing-environments-for-deployment), 
    create an Environment called **`release`** and add the secret there (or remove the
    `environment: release` line from the workflow to use a plain repo secret instead).
 
 ### Shipping a new version
 
 ```bash
-npm version patch        # or minor / major — bumps package.json (+ git tag)
+npm version patch        # or minor / major, bumps package.json (+ git tag)
 git push --follow-tags   # push to main → release.yml publishes automatically
 ```
 
@@ -907,15 +910,15 @@ pushing unrelated commits is always safe. Packages ship with
 > **First publish:** the `@cosmosapp` org and the `NPM_TOKEN` secret must exist before the first run.
 > Because the name is scoped, `publishConfig.access` is set to `public` so it isn't published private.
 
-> Only `dist/`, `README.md` and `LICENSE` are published (`package.json#files`) — source, tests and
+> Only `dist/`, `README.md` and `LICENSE` are published (`package.json#files`), source, tests and
 > workflows never ship in the tarball. Verify locally with `npm pack --dry-run`.
 
 ## License
 
-**[Apache License 2.0](./LICENSE)** — a permissive, OSI-approved open-source license. In short:
+**[Apache License 2.0](./LICENSE)**: a permissive, OSI-approved open-source license. In short:
 
 - **Free to use**, including in **commercial** products and services.
-- **Modify, distribute and sublicense** — you may even sell it.
+- **Modify, distribute and sublicense**: you may even sell it.
 - **Explicit patent grant** from contributors, with patent-retaliation protection.
 - When you redistribute, keep the [`LICENSE`](./LICENSE) + [`NOTICE`](./NOTICE) and note any
   significant changes you made.

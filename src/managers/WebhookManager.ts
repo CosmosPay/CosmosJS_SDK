@@ -19,7 +19,7 @@ import { BaseManager } from '@/managers/BaseManager';
 import { Webhooks, WebhookSignatureError } from '@/util/Webhooks';
 import { SIGNATURE_HEADER } from '@/util/Constants';
 
-// Local alias — the deleted shape mirrors DeletedData.
+// Local alias: the deleted shape mirrors DeletedData.
 type WebhookDeletedData = { id: string; deleted: boolean };
 
 /** A page of webhook deliveries plus its pagination metadata. */
@@ -97,7 +97,7 @@ export interface WebhookManager {
 
 /**
  * Manages webhook endpoints, their delivery audit trail, **and** the incoming
- * event listener — `client.webhooks`.
+ * event listener, `client.webhooks`.
  *
  * Registering endpoints (server-side CRUD):
  * @example
@@ -105,7 +105,7 @@ export interface WebhookManager {
  *   url: 'https://me.example.com/hooks',
  *   eventTypes: ['PAYMENT_INTENT_SUCCEEDED'],
  * });
- * console.log(endpoint.secret); // shown once — store it!
+ * console.log(endpoint.secret); // shown once: store it!
  *
  * Receiving events (listener):
  * @example
@@ -333,7 +333,7 @@ function extractRawBody(req: RequestLike): string | Uint8Array {
   if (typeof candidate === 'string' || candidate instanceof Uint8Array) {
     return candidate;
   }
-  // express.json() already parsed it — re-stringify so the signature still matches
+  // express.json() already parsed it: re-stringify so the signature still matches
   // only if the original raw body is unavailable (best-effort).
   if (candidate && typeof candidate === 'object') {
     return JSON.stringify(candidate);

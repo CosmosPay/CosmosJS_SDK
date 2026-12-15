@@ -12,7 +12,7 @@ import { Base } from '@/structures/Base';
  * A registered webhook endpoint.
  *
  * Note: the signing `secret` is only ever present on the instance returned by
- * `create()` / `rotateSecret()` — list/get responses never include it.
+ * `create()` / `rotateSecret()`: list/get responses never include it.
  */
 export class WebhookEndpoint extends Base<WebhookEndpointData> {
   public url!: string;
@@ -21,7 +21,7 @@ export class WebhookEndpoint extends Base<WebhookEndpointData> {
   public eventTypes!: WebhookEventType[];
   public createdAt!: Date;
   public updatedAt!: Date;
-  /** HMAC signing secret — only set on create/rotate responses. */
+  /** HMAC signing secret, only set on create/rotate responses. */
   public readonly secret: string | null;
 
   constructor(

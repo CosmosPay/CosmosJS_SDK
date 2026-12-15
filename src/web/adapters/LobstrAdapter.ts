@@ -1,9 +1,9 @@
 /**
- * LOBSTR — https://lobstr.co
+ * LOBSTR: https://lobstr.co
  *
  * LOBSTR's vault extension is driven by the `@lobstrco/signer-extension-api`
  * package (message-based, no simple injected global). Because of that it can't
- * be reliably auto-detected from a global alone — pass the library in via
+ * be reliably auto-detected from a global alone, pass the library in via
  * `new WebClient({ lobstr: signerApi })` to enable it. LOBSTR signs for
  * Stellar mainnet only.
  */

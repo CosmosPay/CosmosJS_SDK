@@ -12,7 +12,7 @@ import { resolveAsset, type AssetRef } from '@/common/assets';
 export interface ResolvableIntentInput {
   destination?: string;
   source?: string;
-  /** Typed asset (`Assets.USDC`, `defineAsset(...)`) — fills code + issuer. */
+  /** Typed asset (`Assets.USDC`, `defineAsset(...)`): fills code + issuer. */
   asset?: AssetRef;
   assetCode?: string;
   assetIssuer?: string;
@@ -22,7 +22,7 @@ export interface ResolvableIntentInput {
  * Expand `asset` into `assetCode`/`assetIssuer` and resolve named
  * `destination`/`source` addresses. Existing `assetCode`/`assetIssuer` win over a
  * provided `asset`; native assets leave the code unset (the API treats an omitted
- * asset as native XLM). Returns a new object — the input is not mutated.
+ * asset as native XLM). Returns a new object: the input is not mutated.
  */
 export function resolveIntentBody<T extends ResolvableIntentInput>(
   options: T,

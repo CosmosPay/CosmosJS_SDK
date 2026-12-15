@@ -1,11 +1,11 @@
 /**
- * `@cosmosapp/pay_sdk/web` — the browser ("web client") entry point.
+ * `@cosmosapp/pay_sdk/web`: the browser ("web client") entry point.
  *
  * Use this in front-end apps to *complete* a Cosmos Pay intent: it auto-detects
  * the user's Stellar wallet (Freighter, xBull, Rabet, LOBSTR, Albedo, …),
  * adapts the SEP-7 response into a transaction the wallet can sign (these
  * wallets don't ingest `web+stellar:` URIs directly), requests the signature,
- * and optionally submits — all provider-agnostic, no provider argument needed.
+ * and optionally submits, all provider-agnostic, no provider argument needed.
  *
  * For the server side (creating intents, webhooks, products, analytics) import
  * from `@cosmosapp/pay_sdk` instead.
@@ -85,7 +85,7 @@ export {
   CosmosPayRequestError,
 } from '@/errors/CosmosPayError';
 
-// Typed catalogs — assets (with verified issuers), wallets and address helpers
+// Typed catalogs, assets (with verified issuers), wallets and address helpers
 export {
   Assets,
   TestnetAssets,

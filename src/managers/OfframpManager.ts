@@ -22,7 +22,7 @@ export interface PayoutPage {
 }
 
 /**
- * Stablecoin → fiat — `client.offramp`.
+ * Stablecoin → fiat, `client.offramp`.
  *
  * Four steps, and the middle one is the one people miss: **quote**, **authorize**
  * (which builds the unsigned transaction that moves the stablecoin), the wallet
@@ -103,7 +103,7 @@ export class OfframpManager {
   }
 
   /**
-   * Attach a compliance document to a payout — an invoice or proof of funds the
+   * Attach a compliance document to a payout, an invoice or proof of funds the
    * rail asks for before it will settle.
    */
   public attachDocument(
