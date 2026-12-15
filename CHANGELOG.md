@@ -2,6 +2,17 @@
 
 All notable changes to @cosmosapp/pay_sdk are documented here.
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by [git-cliff](https://git-cliff.org).
+## [2.6.1] - 2026-12-15
+
+### Bug Fixes
+- Type every cross-chain network and clean the public prose (525523f)
+
+### Miscellaneous
+- Sync the server spec and list the routes not wrapped yet (457a989)
+
+### Dependencies
+- Bump @types/node from 26.6.6 to 26.6.11 (#41) (c21f480)
+
 ## [2.6.0] - 2026-12-03
 
 ### Features
