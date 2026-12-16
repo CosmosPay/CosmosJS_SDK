@@ -48,6 +48,7 @@ export { CrossChainSwapManager } from '@/managers/CrossChainSwapManager';
 export type { CrossChainSwapPage } from '@/managers/CrossChainSwapManager';
 export { Usdt0Manager } from '@/managers/Usdt0Manager';
 export type { Usdt0TransferPage, Usdt0SubmitOutcome } from '@/managers/Usdt0Manager';
+export { CctpManager } from '@/managers/CctpManager';
 export { PrivatePaymentManager } from '@/managers/PrivatePaymentManager';
 export type { PrivatePaymentPage } from '@/managers/PrivatePaymentManager';
 export { PluginManager } from '@/managers/PluginManager';
@@ -150,6 +151,8 @@ export {
   SwapStatus,
   CrossChainSwapStatus,
   Usdt0TransferStatus,
+  CctpSubmitStatus,
+  CctpTransferState,
   PrivatePaymentStatus,
   CheckoutSessionStatus,
 } from '@/types/index';

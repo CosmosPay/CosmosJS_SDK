@@ -19,6 +19,7 @@ import { ProductManager } from '@/managers/ProductManager';
 import { CheckoutSessionManager } from '@/managers/CheckoutSessionManager';
 import { SwapManager } from '@/managers/SwapManager';
 import { Usdt0Manager } from '@/managers/Usdt0Manager';
+import { CctpManager } from '@/managers/CctpManager';
 import { WebhookManager } from '@/managers/WebhookManager';
 import { REST, type FetchLike } from '@/rest/REST';
 import { version } from '@/util/Constants';
@@ -153,6 +154,8 @@ export class Client extends EventEmitter {
   public readonly crossChainSwaps: CrossChainSwapManager;
   /** USDT0 from Stellar to EVM networks through the USDT0 bridge (mainnet only). */
   public readonly usdt0: Usdt0Manager;
+  /** USDC from Stellar to EVM networks and Solana through the USDC bridge (mainnet only). */
+  public readonly cctp: CctpManager;
   /** Private payments: amounts hidden on-chain (Stellar testnet only for now). */
   public readonly privatePayments: PrivatePaymentManager;
   /** Liquidity pools: browse, positions, deposit / withdraw. */
@@ -224,6 +227,7 @@ export class Client extends EventEmitter {
     this.swaps = new SwapManager(this);
     this.crossChainSwaps = new CrossChainSwapManager(this);
     this.usdt0 = new Usdt0Manager(this);
+    this.cctp = new CctpManager(this);
     this.privatePayments = new PrivatePaymentManager(this);
     this.liquidity = new LiquidityManager(this);
     this.onramp = new OnrampManager(this);
