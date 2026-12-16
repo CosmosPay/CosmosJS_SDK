@@ -88,6 +88,7 @@ console.log(`Paid via ${wallet} from ${account}: ${txHash}`);
 - [Typed assets, wallets & addresses](#typed-assets-wallets--addresses)
 - [Swaps](#swaps)
 - [USDT0 (Stellar to EVM networks)](#usdt0-stellar-to-evm-networks)
+- [USDC bridge (Stellar to EVM networks and Solana)](#usdc-bridge-stellar-to-evm-networks-and-solana)
 - [Private payments](#private-payments)
 - [Webhooks](#webhooks)
 - [Products & customers](#products--customers)
@@ -200,6 +201,7 @@ if (outcome.valid) console.log('Settled!', outcome.status);
 | `client.swaps`           | Same-chain swaps (Stellar DEX, Solana's market, Monad's market) | `quote` · `create` · `fetch` · `list` · `submit` |
 | `client.crossChainSwaps` | Swaps between about 35 networks | `assets` · `quote` · `create` · `fetch` · `list` · `reportDeposit` |
 | `client.usdt0`           | USDT0 from Stellar to EVM networks (mainnet only) | `routes` · `quote` · `create` · `list` · `fetch` · `submit` |
+| `client.cctp`            | USDC from Stellar to EVM networks and Solana (mainnet only) | `routes` · `quote` · `create` · `submit` · `status` |
 | `client.privatePayments` | Private payments, amounts hidden on-chain (Stellar Testnet for now) | `create` · `list` · `fetch` · `config` |
 | `client.plugins`         | Plugins the deployment serves     | `list` · `fetch` · `install` · `uninstall` · `query` · `command` |
 | `client.defindex`        | Yield vaults on Stellar (native plugin)   | `vaults` · `vault` · `balance` · `deposit` · `withdraw` · `submit` |
@@ -616,6 +618,28 @@ const page = await client.usdt0.list({ status: 'DELIVERED' }); // Usdt0Transfer[
 The bridge carries 6 decimals, so a 7th decimal of `amount` is `dust` that stays in the
 account. See [`llms/17-usdt0.md`](./llms/17-usdt0.md) for the fees, the shared public
 key's `publicToken` and every field.
+
+## USDC bridge (Stellar to EVM networks and Solana)
+
+`client.cctp` sends USDC from Stellar to Ethereum, Arbitrum, Avalanche, Base, Monad,
+Optimism, Polygon or Solana. The USDC is burned on Stellar and native USDC is minted
+on the destination, where the bridge takes its fee out of the mint. The holder signs
+one Soroban transaction and pays only the network fee in XLM. Nothing is stored: a
+transfer is followed by its Stellar transaction hash. Mainnet only.
+
+```ts
+const quote = await client.cctp.quote({ to: 'base', amount: '25' }); // persists nothing
+const transfer = await client.cctp.create({
+  source: 'G...', to: 'base', recipient: '0x5aAe...', amount: '25', maxFee: quote.maxFee,
+});
+// sign transfer.xdr with the holder's wallet
+await client.cctp.submit({ xdr: signedXdr, submitToken: transfer.submitToken });
+const state = await client.cctp.status(transfer.txHash); // pending -> attesting -> forwarding -> complete
+```
+
+A transfer that continues a Stellar swap into USDC charges no second commission
+(`routeAfter`). See [`llms/20-usdc-bridge.md`](./llms/20-usdc-bridge.md) for the fees,
+the submit outcomes and chained routes.
 
 ## Private payments
 
