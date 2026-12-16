@@ -2,6 +2,11 @@
 
 All notable changes to @cosmosapp/pay_sdk are documented here.
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by [git-cliff](https://git-cliff.org).
+## [2.7.0] - 2026-12-16
+
+### Features
+- Client.cctp for the USDC bridge, and route legs (ad0ef30)
+
 ## [2.6.1] - 2026-12-15
 
 ### Bug Fixes
