@@ -15,6 +15,7 @@ One client exposes every resource through its own manager.
 | `client.customers` | Customers and their wallets | `create` · `list` · `fetch` · `update` · `delete` · `addWallet` · `removeWallet` |
 | `client.privatePayments` | Private payments (amounts hidden on-chain; Stellar Testnet for now) | `create` · `list` · `fetch` · `config` |
 | `client.usdt0` | USDT0 from Stellar to EVM networks (mainnet only) | `routes` · `quote` · `create` · `list` · `fetch` · `submit` |
+| `client.cctp` | USDC from Stellar to EVM networks and Solana (mainnet only) | `routes` · `quote` · `create` · `submit` · `status` |
 | `client.analytics` | Read-only metrics | `summary` · `series` · `balances` · `apiLogs` · `webhookLogs` |
 | `client.health` | Liveness / readiness | `liveness` · `readiness` |
 

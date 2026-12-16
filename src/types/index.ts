@@ -1180,6 +1180,29 @@ export interface CrossChainAssetData {
   contract: string | null;
 }
 
+/** The kind of record an earlier leg of a chained route is. */
+export type RouteLegKind = 'swap' | 'cross-chain-swap';
+
+/**
+ * The earlier leg of the same chained route, which already paid the plan
+ * commission: the leg created with it charges none. The server checks it (the
+ * leg finished recently, credited this leg's source, for at least its amount) and
+ * continues each leg once; anything else is `409 route_leg_refused`, never charged
+ * instead.
+ */
+export interface RouteAfterOptions {
+  /**
+   * `swap`: a Stellar swap (`client.swaps`), on every route that takes it.
+   * `cross-chain-swap`: a cross-chain swap whose deposit address a USDT0 transfer
+   * pays (USDT0 only).
+   */
+  kind: RouteLegKind;
+  /** The earlier leg's id, as its create answered it. */
+  id: string;
+  /** With the shared public key: that leg's `publicToken`. Other keys never send it. */
+  recordToken?: string;
+}
+
 /**
  * Body for `POST /v1/cross-chain-swaps/quote`. Both legs on one chain is not a
  * cross-chain swap: use `client.swaps` with `chain`.
@@ -1197,11 +1220,19 @@ export interface QuoteCrossChainSwapOptions {
   /** Where a failed or late deposit is refunded, on `originChain`. */
   refundTo: string;
   slippageBps?: number;
+  /**
+   * Price this as a later leg of a chained route, whose commission an earlier leg
+   * pays: no commission. Only a price: the swap charges none only when created
+   * with `routeAfter`.
+   */
+  routeLeg?: boolean;
 }
 
 /** Body for `POST /v1/cross-chain-swaps`. */
-export interface CreateCrossChainSwapOptions extends QuoteCrossChainSwapOptions {
+export interface CreateCrossChainSwapOptions extends Omit<QuoteCrossChainSwapOptions, 'routeLeg'> {
   idempotencyKey?: string;
+  /** The earlier leg of the same route (a Stellar swap), which paid the commission. */
+  routeAfter?: RouteAfterOptions;
 }
 
 /** Raw cross-chain quote. */
@@ -2700,6 +2731,8 @@ export interface QuoteUsdt0Options {
   amount: string;
   /** The account the quote is simulated as. Omitted, a fixed mainnet account is used; the price is the same. */
   source?: string;
+  /** Price this as a later leg of a chained route: no commission (see {@link RouteAfterOptions}). */
+  routeLeg?: boolean;
 }
 
 /** Body for `POST /v1/usdt0/transfers`. */
@@ -2724,6 +2757,11 @@ export interface CreateUsdt0TransferOptions {
    * wrapper configured; otherwise `400 merchant_fee_unsupported`.
    */
   merchantFee?: MerchantFeeOptions;
+  /**
+   * The earlier leg of the same route, which paid the commission: a Stellar swap
+   * into USDT0, or the cross-chain swap whose deposit address this transfer pays.
+   */
+  routeAfter?: RouteAfterOptions;
 }
 
 /** Query for `GET /v1/usdt0/transfers`. */
@@ -2905,6 +2943,229 @@ export interface Usdt0RoutesData {
   eid: number;
   /** The destination networks, Ethereum first and then by name. */
   routes: Usdt0RouteData[];
+}
+
+// ── USDC bridge (Stellar to EVM networks and Solana) ──────────────────────────
+
+/**
+ * A network USDC can be sent to from Stellar through the USDC bridge
+ * (`GET /v1/cctp/routes`). Native USDC is minted there.
+ */
+export type CctpDestination = 'eth' | 'arb' | 'avax' | 'base' | 'monad' | 'op' | 'pol' | 'solana';
+
+/** USDC on Stellar: its classic asset and Stellar Asset Contract. */
+export interface CctpTokenData {
+  code: string;
+  issuer: string;
+  /** The asset's Stellar Asset Contract (SAC). */
+  contract: string;
+}
+
+/** One destination network of the USDC bridge. */
+export interface CctpRouteData {
+  /** The id requests name this network with (`to`). */
+  chain: CctpDestination;
+  /** The network's display name. */
+  name: string;
+  /** The network's domain in the USDC bridge. */
+  domain: number;
+  /** Native USDC on that network: what is minted. */
+  token: string;
+  /** The recipient it takes: an EVM address, or a Solana wallet address (its USDC token account receives it). */
+  recipient: 'evm' | 'solana';
+}
+
+/** Raw `GET /v1/cctp/routes`: where USDC can go, with the contracts a transfer uses. */
+export interface CctpRoutesData {
+  /** Always `public`: transfers leave Stellar mainnet only. */
+  network: string;
+  /** True for a prod (mainnet) key; a dev (testnet) key gets `false` and no routes. */
+  available: boolean;
+  token: CctpTokenData;
+  /** Stellar's domain in the USDC bridge. */
+  domain: number;
+  /** The router contract the transaction calls (`exec`): the commission payment, the approval and the burn under one authorization. */
+  router: string;
+  /** The bridge contract that burns the USDC. */
+  tokenMessengerMinter: string;
+  /** The destination networks, Ethereum first and then by name. Empty for a dev key. */
+  routes: CctpRouteData[];
+}
+
+/** Body for `POST /v1/cctp/quote`. Nothing is persisted. */
+export interface QuoteCctpOptions {
+  /** The destination network. */
+  to: CctpDestination;
+  /**
+   * USDC the holder pays, decimal with up to 7 places, commission included. The
+   * bridge carries 6: a 7th decimal is dust that stays in the account.
+   */
+  amount: string;
+  /**
+   * The address credited on the destination. Only Solana prices it: when its USDC
+   * token account does not exist yet, the relayer opens it and the fee includes
+   * that (`recipientSetup`). Omitted, the account is assumed to exist.
+   */
+  recipient?: string;
+  /** The account that would send it. Only the commission depends on it. */
+  source?: string;
+  /** Price this as a later leg of a chained route: no commission (see {@link RouteAfterOptions}). */
+  routeLeg?: boolean;
+}
+
+/** Raw quote of a USDC transfer (`POST /v1/cctp/quote`). */
+export interface CctpQuoteData {
+  to: CctpDestination;
+  /** The destination's domain: what the transaction names it by. */
+  domain: number;
+  /** USDC the holder pays, commission included. */
+  amount: string;
+  /** The plan's commission rate in basis points; 0 when none is charged. */
+  feeBps: number;
+  /** The commission in USDC, taken out of `amount`. */
+  feeAmount: string;
+  /** USDC burned on Stellar: `amount` less the commission, without a 7th decimal. */
+  amountBurned: string;
+  /** The 7th decimal the bridge cannot carry: it stays in the account. */
+  dust: string;
+  /** The bridge fee ceiling, taken out of the burn on the destination. The bridge may charge all of it. */
+  maxFee: string;
+  /** USDC minted on the destination at worst: `amountBurned` less `maxFee`. */
+  amountReceived: string;
+  /** The finality the burn asks for. */
+  finality: 'fast' | 'standard';
+  /** The same, as the burn spells it (1000 fast, 2000 standard). */
+  minFinalityThreshold: number;
+  /** Solana only: the relayer also opens the recipient's USDC token account, and `maxFee` includes that. */
+  recipientSetup: boolean;
+  /** About how long the transfer takes, burn to mint, in seconds. An estimate. */
+  timeEstimateSeconds: number;
+  /** The smallest `amount` a transfer takes. */
+  minAmount: string;
+  /** The most one transfer can burn. */
+  maxAmount: string;
+}
+
+/** Body for `POST /v1/cctp/transfers`. */
+export interface CreateCctpTransferOptions {
+  /** The Stellar account that holds the USDC, signs the transaction and pays its network fee in XLM. */
+  source: string;
+  /** The destination network. */
+  to: CctpDestination;
+  /**
+   * The address credited on the destination: an EVM address (0x + 40 hex; a
+   * mixed-case one must be valid EIP-55), or a Solana wallet address, whose USDC
+   * token account receives it.
+   */
+  recipient: string;
+  /** USDC the holder pays, decimal with up to 7 places, commission included. */
+  amount: string;
+  /**
+   * The highest bridge fee (a quote's `maxFee`) you accept. When the price has
+   * risen above it, nothing is built: `400 quote_expired`, quote again.
+   */
+  maxFee?: string;
+  /** The earlier leg of the same route (a Stellar swap into USDC), which paid the commission. */
+  routeAfter?: RouteAfterOptions;
+}
+
+/**
+ * Raw USDC transfer as `POST /v1/cctp/transfers` builds it: the quote, plus the
+ * one unsigned Soroban transaction to sign. Nothing is persisted: keep
+ * `submitToken` for the submit and `txHash` to follow it.
+ */
+export interface CctpTransferData extends CctpQuoteData {
+  /** The holder: the transaction source and the account that signs. */
+  source: string;
+  /** The recipient on the destination, as requested (EVM in EIP-55). */
+  recipient: string;
+  /** The `mint_recipient` the burn names (32 bytes, hex). */
+  mintRecipient: string;
+  /** The hook data the burn carries (hex). */
+  hookData: string;
+  /** Where the commission is paid; null when there is none. */
+  feeWallet: string | null;
+  /** The transaction's network fee in XLM. */
+  networkFee: string;
+  /** The unsigned transaction (base64 XDR): one router `exec`. */
+  xdr: string;
+  /** The transaction's hash (64 hex): what `client.cctp.status()` reads it by. */
+  txHash: string;
+  /** Send it back with the signed transaction to `client.cctp.submit()`. */
+  submitToken: string;
+  /** The ledger the approval of the burn lapses at. */
+  expirationLedger: number;
+  /** When the transaction stops being valid (its time bounds). */
+  expiresAt: string;
+}
+
+/** Body for `POST /v1/cctp/transfers/submit`. */
+export interface SubmitCctpTransferOptions {
+  /** The signed transaction envelope (base64 XDR). */
+  xdr: string;
+  /** The `submitToken` of the transfer that built this transaction. */
+  submitToken: string;
+}
+
+/** What Stellar did with a submitted USDC transfer. */
+export const CctpSubmitStatus = {
+  /** Applied: the USDC is burned. */
+  Success: 'SUCCESS',
+  /** Applied and failed: the network fee was charged, no USDC moved. */
+  Failed: 'FAILED',
+  /** Accepted but not on a ledger within 30 seconds: follow `client.cctp.status()`. */
+  Pending: 'PENDING',
+  /** Refused by the network, with its result codes in `error`. */
+  Error: 'ERROR',
+} as const;
+export type CctpSubmitStatus = (typeof CctpSubmitStatus)[keyof typeof CctpSubmitStatus];
+
+/** Raw `POST /v1/cctp/transfers/submit` result. */
+export interface CctpSubmitResultData {
+  hash: string;
+  status: CctpSubmitStatus;
+  /** The ledger that applied it; null until one did. */
+  ledger: number | null;
+  /** Why it failed or was refused (result codes); null otherwise. */
+  error: string | null;
+}
+
+/** Where a USDC transfer stands, burn to mint. */
+export const CctpTransferState = {
+  /** Not on the Stellar ledger yet. */
+  Pending: 'pending',
+  /** Burned; the bridge has not attested it yet. */
+  Attesting: 'attesting',
+  /** Attested; the relayer is minting on the destination. */
+  Forwarding: 'forwarding',
+  /** Minted on the destination. */
+  Complete: 'complete',
+  /** The burn failed on Stellar. */
+  Failed: 'failed',
+} as const;
+export type CctpTransferState = (typeof CctpTransferState)[keyof typeof CctpTransferState];
+
+/** Raw `GET /v1/cctp/transfers/{hash}`. */
+export interface CctpTransferStatusData {
+  hash: string;
+  /** Why it failed or was refused (result codes); null otherwise. */
+  error: string | null;
+  status: CctpTransferState;
+  /** The destination, once the bridge reports the message. */
+  to: CctpDestination | null;
+  domain: number | null;
+  /** USDC burned, once the bridge reports the message. */
+  amountBurned: string | null;
+  /** The bridge fee charged; null until the mint. */
+  fee: string | null;
+  /** USDC minted on the destination; null until the mint. */
+  amountReceived: string | null;
+  /** The relayer's transaction on the destination, once sent. */
+  forwardTxHash: string | null;
+  /** The destination transaction that minted, once complete. */
+  destinationTxHash: string | null;
+  /** Why the attestation is delayed, as the bridge says it. */
+  delayReason: string | null;
 }
 
 // ── Checkout sessions ─────────────────────────────────────────────────────────

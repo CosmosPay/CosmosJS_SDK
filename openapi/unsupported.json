@@ -124,11 +124,6 @@
     "PUT /v1/wallet-apps/{id}/oauth/{method}": "Not wrapped yet: wallet apps (an app's own sign-in for its users) are managed in the developer platform or with this REST route, as the docs' Auth section shows. A WalletAppManager is a follow-up.",
     "DELETE /v1/wallet-apps/{id}/oauth/{method}": "Not wrapped yet: wallet apps (an app's own sign-in for its users) are managed in the developer platform or with this REST route, as the docs' Auth section shows. A WalletAppManager is a follow-up.",
     "GET /v1/wallet-apps/{id}/users": "Not wrapped yet: wallet apps (an app's own sign-in for its users) are managed in the developer platform or with this REST route, as the docs' Auth section shows. A WalletAppManager is a follow-up.",
-    "GET /v1/cctp/routes": "Not wrapped yet: the USDC bridge is reachable with this REST route, as the docs' Bridges guide shows. A manager like client.usdt0 is a follow-up.",
-    "POST /v1/cctp/quote": "Not wrapped yet: the USDC bridge is reachable with this REST route, as the docs' Bridges guide shows. A manager like client.usdt0 is a follow-up.",
-    "POST /v1/cctp/transfers": "Not wrapped yet: the USDC bridge is reachable with this REST route, as the docs' Bridges guide shows. A manager like client.usdt0 is a follow-up.",
-    "POST /v1/cctp/transfers/submit": "Not wrapped yet: the USDC bridge is reachable with this REST route, as the docs' Bridges guide shows. A manager like client.usdt0 is a follow-up.",
-    "GET /v1/cctp/transfers/{hash}": "Not wrapped yet: the USDC bridge is reachable with this REST route, as the docs' Bridges guide shows. A manager like client.usdt0 is a follow-up.",
     "GET /v1/explorer/account": "The Cosmos Explorer's own read of a signed-in person's account, authenticated with the explorer's sign-in token rather than an API key."
   }
 }

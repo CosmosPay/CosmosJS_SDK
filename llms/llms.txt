@@ -40,6 +40,7 @@ The files below are atomic and self-contained, so read the ones relevant to the 
 - [USDT0](./17-usdt0.md): send USDT0 from Stellar to EVM networks through the USDT0 bridge (mainnet only)
 - [Wallets](./18-wallets.md): `@cosmosapp/pay_sdk/wallets`, every Stellar, EVM and Solana wallet in the browser behind one shape (connect, sign, send)
 - [Checkout sessions](./19-checkout-sessions.md): one purchase, every way to pay it, one webhook (`CHECKOUT_SESSION_COMPLETED`)
+- [USDC bridge](./20-usdc-bridge.md): send USDC from Stellar to EVM networks and Solana through the USDC bridge (mainnet only), and chained routes
 
 ## Optional
 
