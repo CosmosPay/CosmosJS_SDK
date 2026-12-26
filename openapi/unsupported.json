@@ -5,6 +5,7 @@
     "POST /v1/wallet/auth/oauth/authorize": "The Cosmos Wallet's own sign-in — see GET /v1/wallet/auth/providers.",
     "GET /v1/wallet/auth/oauth/callback/{provider}": "A browser navigation from Google/GitHub/Authentik, not an API call.",
     "GET /v1/wallet/auth/oauth/session/{state}": "The Cosmos Wallet's own sign-in — see GET /v1/wallet/auth/providers.",
+    "GET /v1/wallet/auth/oauth/session/{state}/app": "Read by the sign-in provider's own pages, from the browser, to show the wallet app's name and logo; not an API call.",
     "POST /v1/wallet/auth/oauth/claim": "The Cosmos Wallet's own sign-in — see GET /v1/wallet/auth/providers.",
     "POST /v1/wallet/auth/email/start": "The Cosmos Wallet's own sign-in — see GET /v1/wallet/auth/providers.",
     "POST /v1/wallet/auth/email/verify": "The Cosmos Wallet's own sign-in — see GET /v1/wallet/auth/providers.",
