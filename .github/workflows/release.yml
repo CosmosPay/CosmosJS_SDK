@@ -38,7 +38,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: 20.x
+          node-version: 22.x # the version CI builds with; tsup 9 needs 22.18 or newer
           registry-url: https://registry.npmjs.org
           cache: npm
 
