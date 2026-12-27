@@ -58,14 +58,16 @@ lazy-imports it with a specifier assembled at runtime (or takes an injected one 
 `new WebClient({ stellarSdk })`). Bundling it, or importing it statically, would force the
 Stellar SDK on every server user who never touches `./web`.
 
-## TypeScript is held at 5.9.x
+## TypeScript is held at 6.x
 
-tsup's `dts: true` needs the programmatic compiler API: TS 7.0 (the native port) does not ship
-one, and TS 6 breaks tsup's DTS worker (commit `d3215c1`). `test/openapi.test.mjs` also
-`import ts from 'typescript'` to parse the managers, so it needs that API too.
-`.github/dependabot.yml` has **no `ignore` rule** for `typescript`, so Dependabot will keep
-opening TS 6/7 major PRs whose CI fails correctly. Close them — do not "fix" the build to make
-one pass. Adding an `ignore` for `typescript` majors is the alternative; it has not been done.
+tsup's `dts: true` calls the programmatic compiler API (`ts.parseJsonConfigFileContent`), which
+TypeScript 7, the native port, does not have, so with 7 the build stops before it writes a
+`.d.ts`. The `@typescript/typescript6` bridge is not enough: tsup 9 imports `typescript` itself.
+`test/openapi.test.mjs` parses the managers with that API too. `.github/dependabot.yml` ignores
+`typescript` majors for this reason; drop the rule once tsup runs on 7.
+
+The sources already pass `tsc --noEmit` on 7.1. Keep it that way: no `baseUrl` (6 deprecates it,
+7 removed it), and `paths` written as explicit `./` paths.
 
 ## The OpenAPI contract is the server's, verbatim
 
@@ -105,8 +107,8 @@ typechecks, tests, builds, runs `npm audit --omit=dev --audit-level=low`, regene
 
 CI (`.github/workflows/ci.yml`) runs the tests on Node 18, 20 and 22 — the package declares
 `node >=18`, so no Node 20+ only API (e.g. `import.meta.dirname`) in `src/` or `test/`. The
-build tools are a different matter: tsup 9 only runs on Node >= 20.19, so each CI job installs,
+build tools are a different matter: tsup 9 asks for Node >= 22.18, so each CI job installs,
 typechecks and builds on Node 22 and then runs `npm test --ignore-scripts` (no `pretest`
 rebuild) on the matrix version. Do not "fix" a Node 18 build failure by pinning tsup back or
 by raising `engines`: what must work on 18 is `dist/`, not the bundler. The release job builds
-on Node 20.x for the same reason.
+on Node 22.x for the same reason.

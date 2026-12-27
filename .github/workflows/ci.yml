@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   # The package supports Node >= 18, but the build tools do not: tsup 9 (and its cac/chokidar)
-  # only RUN on Node >= 20.19. So every job installs, typechecks and builds on Node 22, then
+  # ask for Node >= 22.18. So every job installs, typechecks and builds on Node 22, then
   # switches to the matrix version and runs the suite against that build. The matrix tests
   # what consumers run (dist/ on Node 18, 20 and 22), not which Node can run the bundler.
   test:
